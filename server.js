@@ -9,7 +9,13 @@ const app = express();
 
 const PORT = process.env.PORT || 3000;
 
-// Serve built React app from dist/
+// Legacy multi-page redirects
+app.get('/solutions.html', (req, res) => res.redirect(301, '/#giai-phap'));
+app.get('/features.html', (req, res) => res.redirect(301, '/#tinh-nang'));
+app.get('/partners.html', (req, res) => res.redirect(301, '/#doi-tac'));
+app.get('/about.html', (req, res) => res.redirect(301, '/#ve-rexon'));
+
+// Serve built app from dist/
 app.use(express.static(path.join(__dirname, 'dist')));
 
 // Telegram form handler
