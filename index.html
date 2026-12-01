@@ -1713,115 +1713,121 @@
     }
 
     /* WEB360 */
-    .pano {
-      position: relative;
-      border-radius: var(--r-lg);
-      overflow: hidden;
-      aspect-ratio: 16/7;
-      background: #000;
-      cursor: grab;
-      touch-action: pan-y;
-      user-select: none
-    }
-
-    .pano.drag {
-      cursor: grabbing
-    }
-
-    .pano img {
-      position: absolute;
-      top: 0;
-      left: 0;
-      height: 100%;
-      width: auto;
-      max-width: none;
-      pointer-events: none
-    }
-
-    .pano .hint {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
+    .pano-bar {
       display: flex;
-      flex-direction: column;
+      justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      background: rgba(10, 14, 20, .7);
-      padding: 14px 18px;
-      border-radius: 14px;
-      font-weight: 600;
-      font-size: 14px;
-      transition: opacity .3s
-    }
-
-    .pano.used .hint {
-      opacity: 0
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px
     }
 
     .pano-tabs {
-      position: absolute;
-      left: 16px;
-      bottom: 16px;
       display: flex;
       gap: 8px;
       flex-wrap: wrap
     }
 
     .pano-tabs button {
-      min-height: 40px;
+      min-height: 38px;
       padding: 0 14px;
       border-radius: 999px;
-      border: 0;
-      background: rgba(10, 14, 20, .82);
+      border: 1px solid var(--line);
+      background: var(--surface);
       color: var(--muted);
       font-size: 13px;
       font-weight: 600;
-      cursor: pointer
+      cursor: pointer;
+      transition: background .2s, color .2s, border-color .2s
     }
 
     .pano-tabs button[aria-pressed="true"] {
       color: var(--fg);
-      background: rgba(28, 37, 55, .95)
+      background: var(--surface-2);
+      border-color: var(--accent)
     }
 
-    .mini {
-      position: absolute;
-      right: 16px;
-      top: 16px;
-      width: 120px;
-      aspect-ratio: 4/3;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, .3);
-      background: rgba(10, 14, 20, .7);
-      overflow: hidden
+    .pano-tools {
+      display: flex;
+      align-items: center;
+      gap: 8px
     }
 
-    .mini img {
-      position: static;
+    .pano-tool {
+      min-height: 36px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--soft);
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color .2s, color .2s, background .2s
+    }
+
+    .pano-tool:hover {
+      border-color: var(--accent);
+      color: var(--fg);
+      background: var(--surface)
+    }
+
+    .pano {
+      position: relative;
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      aspect-ratio: 16/9;
+      min-height: 520px;
+      background: #070B12;
+      border: 1px solid var(--line)
+    }
+
+    .pano iframe {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      opacity: .7
+      border: 0;
+      display: block;
+      background: #070B12
     }
 
-    .mini i {
+    .pano-loading {
       position: absolute;
-      width: 12px;
-      height: 12px;
-      border-radius: 99px;
-      background: var(--accent);
-      box-shadow: 0 0 0 4px rgba(77, 141, 255, .35);
-      transition: left .3s, top .3s
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: rgba(7, 11, 18, .88);
+      color: var(--soft);
+      font-size: 14px;
+      font-weight: 600;
+      transition: opacity .3s;
+      z-index: 2
+    }
+
+    .pano.loaded .pano-loading {
+      opacity: 0;
+      pointer-events: none
+    }
+
+    .featured .pics .media[data-web360-jump] {
+      cursor: pointer;
+      transition: border-color .2s, transform .2s
+    }
+
+    .featured .pics .media[data-web360-jump]:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px)
     }
 
     @media (max-width:640px) {
       .pano {
-        aspect-ratio: 4/3
-      }
-
-      .mini {
-        width: 84px
+        aspect-ratio: 4/5;
+        min-height: 460px
       }
     }
 
@@ -2639,26 +2645,26 @@
         </div>
       </section>
       <section class="wrap" style="padding-bottom:clamp(56px,8vw,96px)">
-        <div class="pano" id="pano" aria-label="Tour 360 minh họa, kéo ngang để xoay">
-          <img id="pano-img" src="media/trang-chu/TC-13_quy-hoach-tien-ich_16x10.jpg" alt="">
-          <div class="hint"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#4D8DFF"
-              stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <ellipse cx="12" cy="12" rx="9" ry="4"></ellipse>
-              <path d="M17 17l2 2-2 2M19 19c-2 .7-4.4 1-7 1"></path>
-            </svg>Kéo để xoay</div>
-          <div class="mini" aria-hidden="true"><img src="media/web-360/W3-02_minimap.png" alt=""><i id="mini-dot"
-              style="left:30%;top:40%"></i></div>
-          <div class="pano-tabs" role="group" aria-label="Chọn khu vực">
-            <button type="button" aria-pressed="true" data-pano="media/trang-chu/TC-13_quy-hoach-tien-ich_16x10.jpg"
-              data-x="30" data-y="40">Toàn cảnh</button>
-            <button type="button" aria-pressed="false" data-pano="media/trang-chu/TC-17_hang-hieu_1x1.jpg" data-x="62"
-              data-y="58">Nội khu</button>
-            <button type="button" aria-pressed="false" data-pano="media/trang-chu/TC-16_can-ho_1x1.jpg" data-x="48"
-              data-y="30">Tòa căn hộ</button>
+        <div class="pano-bar">
+          <div class="pano-tabs" role="group" aria-label="Chọn chế độ Web 360">
+            <button type="button" aria-pressed="true" data-url="https://rexon-web360.vercel.app/">Toàn cảnh 360°</button>
+            <button type="button" aria-pressed="false" data-url="https://rexon-web360.vercel.app/map">Liên kết vùng</button>
+            <button type="button" aria-pressed="false" data-url="https://rexon-web360.vercel.app/model">Nhà mẫu 360°</button>
+            <button type="button" aria-pressed="false" data-url="https://rexon-web360.vercel.app/product">Mặt đứng</button>
+            <button type="button" aria-pressed="false" data-url="https://rexon-web360.vercel.app/floorplan">Mặt bằng tầng</button>
+          </div>
+          <div class="pano-tools">
+            <button type="button" class="pano-tool" id="pano-fs">Toàn màn hình</button>
+            <a class="pano-tool" id="pano-open" href="https://rexon-web360.vercel.app/" target="_blank" rel="noopener">Mở tab mới ↗</a>
           </div>
         </div>
-        <p class="note" style="margin-top:10px">Minh họa cách xoay và chuyển cảnh bằng ảnh dự án mẫu; tour thật dùng ảnh
-          360° của dự án.</p>
+        <div class="pano" id="pano" aria-label="REXON Web 360 tương tác trực tiếp">
+          <div class="pano-loading" id="pano-loading">Đang tải trải nghiệm REXON Web 360…</div>
+          <iframe id="web360-frame" title="REXON Web 360 – TTC Plaza Đà Nẵng"
+            data-src="https://rexon-web360.vercel.app/"
+            allow="fullscreen; accelerometer; gyroscope; autoplay" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <p class="note" style="margin-top:10px">Trải nghiệm trực tiếp ứng dụng Web 360 của REXON (dự án mẫu TTC Plaza Đà Nẵng): xoay 360°, liên kết vùng, nhà mẫu, mặt đứng và mặt bằng tầng ngay trên trình duyệt.</p>
       </section>
 
       <section class="band">
@@ -2674,12 +2680,12 @@
                   class="chip">Tham quan nội thất</span></div>
             </div>
             <div class="pics">
-              <div class="media"><img src="media/web-360/W3-02_lien-ket-vung_4x3.jpg" alt="Bản đồ vị trí dự án"
+              <div class="media" data-web360-jump="https://rexon-web360.vercel.app/map" role="button" tabindex="0"><img src="media/web-360/W3-02_lien-ket-vung_4x3.jpg" alt="Bản đồ liên kết vùng TTC Plaza Đà Nẵng"
                   loading="lazy">
-                <div class="cap"><b>Liên kết vùng</b></div>
+                <div class="cap"><b>Liên kết vùng · Xem trực tiếp ↗</b></div>
               </div>
-              <div class="media"><img src="img/app-walk.jpg" alt="Nhà mẫu 360" loading="lazy">
-                <div class="cap"><b>Nhà mẫu 360</b></div>
+              <div class="media" data-web360-jump="https://rexon-web360.vercel.app/model" role="button" tabindex="0"><img src="media/web-360/W3-02_nha-mau-360.webp" alt="Nhà mẫu 360° TTC Plaza Đà Nẵng" loading="lazy">
+                <div class="cap"><b>Nhà mẫu 360 · Xem trực tiếp ↗</b></div>
               </div>
             </div>
           </div>
@@ -3211,6 +3217,29 @@
         });
       }
 
+      const pano = document.getElementById('pano');
+      const web360Frame = document.getElementById('web360-frame');
+      const panoOpen = document.getElementById('pano-open');
+      const panoTabs = [...document.querySelectorAll('.pano-tabs button')];
+      if (web360Frame) {
+        web360Frame.addEventListener('load', () => {
+          if (web360Frame.getAttribute('src') && pano) pano.classList.add('loaded');
+        });
+      }
+      function loadWeb360(url) {
+        if (!web360Frame || !url) return;
+        if (web360Frame.getAttribute('src') !== url) {
+          if (pano) pano.classList.remove('loaded');
+          web360Frame.setAttribute('src', url);
+        }
+        if (panoOpen) panoOpen.href = url;
+        panoTabs.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.url === url)));
+      }
+      function ensureWeb360Loaded() {
+        if (!web360Frame || web360Frame.getAttribute('src')) return;
+        loadWeb360(web360Frame.dataset.src || 'https://rexon-web360.vercel.app/');
+      }
+
       function show(name, target) {
         pages.forEach(p => { p.hidden = p.dataset.page !== name });
         document.querySelectorAll('[data-nav]').forEach(a => {
@@ -3218,6 +3247,7 @@
         });
         closeMenus();
         syncVideos();
+        if (name === 'web-360') ensureWeb360Loaded();
         requestAnimationFrame(() => {
           if (target) { target.scrollIntoView({ block: 'start' }); syncVideos(); }
           else window.scrollTo(0, 0);
@@ -3317,22 +3347,25 @@
       document.getElementById('sim-reset').addEventListener('click', reset);
       reset();
 
-      // pano drag
-      const pano = document.getElementById('pano'), pimg = document.getElementById('pano-img'), dot = document.getElementById('mini-dot');
-      let off = 0, startX = 0, startOff = 0, dragging = false;
-      function clamp() { const max = Math.max(0, pimg.offsetWidth - pano.clientWidth); off = Math.min(0, Math.max(-max, off)); pimg.style.transform = `translateX(${off}px)`; }
-      function center() { off = -(pimg.offsetWidth - pano.clientWidth) / 2; clamp(); }
-      pimg.addEventListener('load', center); window.addEventListener('resize', clamp);
-      pano.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; dragging = true; startX = e.clientX; startOff = off; pano.classList.add('drag', 'used'); pano.setPointerCapture(e.pointerId); });
-      pano.addEventListener('pointermove', e => { if (!dragging) return; off = startOff + (e.clientX - startX); clamp(); });
-      ['pointerup', 'pointercancel'].forEach(t => pano.addEventListener(t, () => { dragging = false; pano.classList.remove('drag'); }));
-      pano.querySelectorAll('.pano-tabs button').forEach(b => b.addEventListener('click', () => {
-        pano.querySelectorAll('.pano-tabs button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-        pimg.src = b.dataset.pano; dot.style.left = b.dataset.x + '%'; dot.style.top = b.dataset.y + '%'; pano.classList.add('used');
-      }));
-      // make pano image wider than frame for a panning feel
-      function sizePano() { pimg.style.height = '100%'; pimg.style.width = 'auto'; if (pimg.offsetWidth < pano.clientWidth * 1.6) { pimg.style.width = (pano.clientWidth * 1.6) + 'px'; pimg.style.height = '100%'; pimg.style.objectFit = 'cover'; } center(); }
-      pimg.addEventListener('load', sizePano); new ResizeObserver(sizePano).observe(pano);
+      // web 360 viewer controls
+      panoTabs.forEach(b => b.addEventListener('click', () => loadWeb360(b.dataset.url)));
+      const panoFs = document.getElementById('pano-fs');
+      if (panoFs && pano) {
+        panoFs.addEventListener('click', () => {
+          if (document.fullscreenElement) document.exitFullscreen && document.exitFullscreen();
+          else pano.requestFullscreen && pano.requestFullscreen();
+        });
+      }
+      document.querySelectorAll('[data-web360-jump]').forEach(card => {
+        const go = () => {
+          loadWeb360(card.dataset.web360Jump);
+          if (pano) pano.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        };
+        card.addEventListener('click', go);
+        card.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
+        });
+      });
 
       // forms
       document.querySelectorAll('form[data-form]').forEach(form => {
