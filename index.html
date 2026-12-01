@@ -1713,69 +1713,6 @@
     }
 
     /* WEB360 */
-    .pano-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 12px
-    }
-
-    .pano-tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap
-    }
-
-    .pano-tabs button {
-      min-height: 38px;
-      padding: 0 14px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background .2s, color .2s, border-color .2s
-    }
-
-    .pano-tabs button[aria-pressed="true"] {
-      color: var(--fg);
-      background: var(--surface-2);
-      border-color: var(--accent)
-    }
-
-    .pano-tools {
-      display: flex;
-      align-items: center;
-      gap: 8px
-    }
-
-    .pano-tool {
-      min-height: 36px;
-      padding: 0 13px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: transparent;
-      color: var(--soft);
-      font-size: 13px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      text-decoration: none;
-      transition: border-color .2s, color .2s, background .2s
-    }
-
-    .pano-tool:hover {
-      border-color: var(--accent);
-      color: var(--fg);
-      background: var(--surface)
-    }
-
     .pano {
       position: relative;
       border-radius: var(--r-lg);
@@ -1812,6 +1749,28 @@
     .pano.loaded .pano-loading {
       opacity: 0;
       pointer-events: none
+    }
+
+    .pano-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 10px
+    }
+
+    .pano-open {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--soft);
+      white-space: nowrap;
+      text-decoration: none;
+      transition: color .2s
+    }
+
+    .pano-open:hover {
+      color: var(--fg)
     }
 
     .featured .pics .media[data-web360-jump] {
@@ -2645,26 +2604,16 @@
         </div>
       </section>
       <section class="wrap" style="padding-bottom:clamp(56px,8vw,96px)">
-        <div class="pano-bar">
-          <div class="pano-tabs" role="group" aria-label="Chọn chế độ Web 360">
-            <button type="button" aria-pressed="true" data-url="https://rexon-web360.vercel.app/">Toàn cảnh 360°</button>
-            <button type="button" aria-pressed="false" data-url="https://rexon-web360.vercel.app/map">Liên kết vùng</button>
-            <button type="button" aria-pressed="false" data-url="https://rexon-web360.vercel.app/model">Nhà mẫu 360°</button>
-            <button type="button" aria-pressed="false" data-url="https://rexon-web360.vercel.app/product">Mặt đứng</button>
-            <button type="button" aria-pressed="false" data-url="https://rexon-web360.vercel.app/floorplan">Mặt bằng tầng</button>
-          </div>
-          <div class="pano-tools">
-            <button type="button" class="pano-tool" id="pano-fs">Toàn màn hình</button>
-            <a class="pano-tool" id="pano-open" href="https://rexon-web360.vercel.app/" target="_blank" rel="noopener">Mở tab mới ↗</a>
-          </div>
-        </div>
         <div class="pano" id="pano" aria-label="REXON Web 360 tương tác trực tiếp">
           <div class="pano-loading" id="pano-loading">Đang tải trải nghiệm REXON Web 360…</div>
           <iframe id="web360-frame" title="REXON Web 360 – TTC Plaza Đà Nẵng"
             data-src="https://rexon-web360.vercel.app/"
             allow="fullscreen; accelerometer; gyroscope; autoplay" allowfullscreen loading="lazy"></iframe>
         </div>
-        <p class="note" style="margin-top:10px">Trải nghiệm trực tiếp ứng dụng Web 360 của REXON (dự án mẫu TTC Plaza Đà Nẵng): xoay 360°, liên kết vùng, nhà mẫu, mặt đứng và mặt bằng tầng ngay trên trình duyệt.</p>
+        <div class="pano-foot">
+          <p class="note">Trải nghiệm trực tiếp ứng dụng Web 360 của REXON (dự án mẫu TTC Plaza Đà Nẵng): xoay 360°, liên kết vùng, nhà mẫu, mặt đứng và mặt bằng tầng ngay trên trình duyệt.</p>
+          <a class="pano-open" id="pano-open" href="https://rexon-web360.vercel.app/" target="_blank" rel="noopener">Mở tab mới ↗</a>
+        </div>
       </section>
 
       <section class="band">
@@ -3220,7 +3169,6 @@
       const pano = document.getElementById('pano');
       const web360Frame = document.getElementById('web360-frame');
       const panoOpen = document.getElementById('pano-open');
-      const panoTabs = [...document.querySelectorAll('.pano-tabs button')];
       if (web360Frame) {
         web360Frame.addEventListener('load', () => {
           if (web360Frame.getAttribute('src') && pano) pano.classList.add('loaded');
@@ -3233,7 +3181,6 @@
           web360Frame.setAttribute('src', url);
         }
         if (panoOpen) panoOpen.href = url;
-        panoTabs.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.url === url)));
       }
       function ensureWeb360Loaded() {
         if (!web360Frame || web360Frame.getAttribute('src')) return;
@@ -3347,15 +3294,7 @@
       document.getElementById('sim-reset').addEventListener('click', reset);
       reset();
 
-      // web 360 viewer controls
-      panoTabs.forEach(b => b.addEventListener('click', () => loadWeb360(b.dataset.url)));
-      const panoFs = document.getElementById('pano-fs');
-      if (panoFs && pano) {
-        panoFs.addEventListener('click', () => {
-          if (document.fullscreenElement) document.exitFullscreen && document.exitFullscreen();
-          else pano.requestFullscreen && pano.requestFullscreen();
-        });
-      }
+      // web 360 jump cards
       document.querySelectorAll('[data-web360-jump]').forEach(card => {
         const go = () => {
           loadWeb360(card.dataset.web360Jump);
