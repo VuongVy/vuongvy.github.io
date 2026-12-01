@@ -16,6 +16,7 @@ app.get('/partners.html', (req, res) => res.redirect(301, '/#doi-tac'));
 app.get('/about.html', (req, res) => res.redirect(301, '/#ve-rexon'));
 
 // Serve built app from dist/
+app.use('/media', express.static(path.join(__dirname, 'dist', 'media'), { maxAge: '7d' }));
 app.use(express.static(path.join(__dirname, 'dist')));
 
 // Telegram form handler
