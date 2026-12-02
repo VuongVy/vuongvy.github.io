@@ -17,6 +17,12 @@ app.get('/partners.html', (req, res) => res.redirect(301, '/#doi-tac'));
 app.get('/about.html', (req, res) => res.redirect(301, '/#ve-rexon'));
 
 // Serve built app from dist/
+app.use((req, res, next) => {
+  if (req.path === '/cmo-report-dec2026.html') {
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  }
+  next();
+});
 app.use('/media', express.static(path.join(__dirname, 'dist', 'media'), { maxAge: '7d' }));
 app.use(express.static(path.join(__dirname, 'dist')));
 
@@ -40,7 +46,7 @@ const ZALO_WEBHOOK_SECRET = process.env.ZALO_WEBHOOK_SECRET || 'rexon_zalo_wh_20
 const ZALO_CHATS_FILE = path.join(__dirname, 'zalo-chats.json');
 
 const zaloChatIds = new Set(
-  String(process.env.ZALO_CHAT_IDS || '')
+  String(process.env.ZALO_CHAT_IDS || '28e820cd3c86d5d88c97')
     .split(',')
     .map((s) => s.trim())
     .filter(Boolean)
