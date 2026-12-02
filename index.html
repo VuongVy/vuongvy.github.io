@@ -3027,7 +3027,7 @@
           <div style="flex:1 1 420px;min-width:0" data-form-wrap="">
             <form class="form" novalidate="" data-form="demo" aria-label="Đăng ký demo">
               <div class="field"><label for="d-name">Họ và tên</label><input id="d-name" name="name" autocomplete="name"
-                  required="" value="Nguyễn Minh Anh"><span class="err" hidden="">Vui lòng nhập họ tên.</span></div>
+                  required="" placeholder="Nguyễn Minh Anh"><span class="err" hidden="">Vui lòng nhập họ tên.</span></div>
               <div class="field"><label for="d-company">Công ty / Dự án</label><input id="d-company" name="company"
                   required="" placeholder="Ví dụ: Dự án The River Park"><span class="err" hidden="">Vui lòng nhập tên
                   công ty hoặc dự án.</span></div>
@@ -4436,7 +4436,7 @@
 
       // forms
       document.querySelectorAll('form[data-form]').forEach(form => {
-        form.addEventListener('submit', e => {
+        form.addEventListener('submit', async e => {
           e.preventDefault(); let ok = true, first = null;
           form.querySelectorAll('.field').forEach(f => {
             const inp = f.querySelector('input,select,textarea'), err = f.querySelector('.err'); if (!inp || !err) return;
@@ -4448,10 +4448,47 @@
             if (bad) { ok = false; first = first || inp; }
           });
           if (!ok) { first.focus(); return; }
-          const name = (form.querySelector('[name=name]').value.trim().split(/\s+/).pop()) || 'bạn';
+          const prevErr = form.querySelector('.form-submit-err');
+          if (prevErr) prevErr.remove();
+          const btn = form.querySelector('button[type="submit"]');
+          const origLabel = btn ? btn.textContent : '';
+          if (btn) { btn.disabled = true; btn.textContent = 'Đang gửi...'; }
+          const val = sel => {
+            const el = form.querySelector(`[name="${sel}"]`);
+            return el ? el.value.trim() : '';
+          };
+          const fullName = val('name');
+          const name = (fullName.split(/\s+/).pop()) || 'bạn';
           const wrap = form.closest('[data-form-wrap]');
           const isDemo = form.dataset.form === 'demo';
-          wrap.innerHTML = `<div class="success" role="status"><span class="check"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><h3 class="h3">Đã ghi nhận, ${name}.</h3><p class="muted">${isDemo ? 'REXON sẽ liên hệ trong 1 ngày làm việc để chốt lịch demo.' : 'REXON sẽ liên hệ trong 2 ngày làm việc.'}</p></div>`;
+          const payload = {
+            formType: form.dataset.form || 'demo',
+            name: fullName,
+            company: val('company'),
+            phone: val('phone'),
+            email: val('email'),
+            type: val('type'),
+            solution: val('solution'),
+            message: val('message'),
+            pageUrl: location.href
+          };
+          try {
+            const res = await fetch('/api/contact', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || !data.ok) throw new Error(data.error || 'Request failed');
+            wrap.innerHTML = `<div class="success" role="status"><span class="check"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><h3 class="h3">Đã ghi nhận, ${name}.</h3><p class="muted">${isDemo ? 'REXON sẽ liên hệ trong 1 ngày làm việc để chốt lịch demo.' : 'REXON sẽ liên hệ trong 2 ngày làm việc.'}</p></div>`;
+          } catch {
+            if (btn) { btn.disabled = false; btn.textContent = origLabel; }
+            const errEl = document.createElement('p');
+            errEl.className = 'err form-submit-err';
+            errEl.setAttribute('role', 'alert');
+            errEl.textContent = 'Chưa gửi được yêu cầu lúc này. Vui lòng thử lại hoặc gọi hotline 0934 697 600.';
+            form.appendChild(errEl);
+          }
         });
       });
 
