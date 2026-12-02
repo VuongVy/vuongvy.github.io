@@ -1291,20 +1291,234 @@
       margin-right: 8px
     }
 
+    .tablet-device {
+      position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 15px 12px 12px;
+      border-radius: 26px;
+      background: linear-gradient(145deg, #2b3549 0%, #121824 52%, #232c3d 100%);
+      border: 1px solid rgba(255, 255, 255, .14);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .16), inset 0 -1px 0 rgba(0, 0, 0, .6)
+    }
+
+    .tablet-device::before {
+      content: "";
+      position: absolute;
+      top: 72px;
+      right: -2px;
+      width: 2px;
+      height: 36px;
+      border-radius: 2px;
+      background: rgba(141, 180, 255, .28)
+    }
+
+    .tablet-cam {
+      position: absolute;
+      top: 5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #060911;
+      box-shadow: inset 0 0 0 1px rgba(141, 180, 255, .28), 0 0 0 2px rgba(0, 0, 0, .35)
+    }
+
+    .tablet-screen {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 10px 14px 8px;
+      border-radius: 16px;
+      background: radial-gradient(circle at 18% 0%, rgba(77, 141, 255, .15), transparent 48%), #080E1A;
+      border: 1px solid rgba(141, 180, 255, .16);
+      overflow: hidden
+    }
+
+    .tab-osbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #8E9CB6;
+      padding-bottom: 4px
+    }
+
+    .tab-os-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap
+    }
+
+    .tab-bat {
+      display: inline-flex;
+      align-items: center;
+      width: 18px;
+      height: 9px;
+      padding: 1px;
+      border-radius: 2.5px;
+      border: 1px solid rgba(142, 156, 182, .7);
+      position: relative
+    }
+
+    .tab-bat::after {
+      content: "";
+      position: absolute;
+      right: -3px;
+      top: 2px;
+      width: 1.5px;
+      height: 3px;
+      border-radius: 0 1px 1px 0;
+      background: rgba(142, 156, 182, .7)
+    }
+
+    .tab-bat i {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 1px;
+      background: #67D99A
+    }
+
+    .tab-appbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: rgba(16, 25, 42, .85);
+      border: 1px solid rgba(141, 180, 255, .14)
+    }
+
+    .tab-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .tab-brand img {
+      height: 13px;
+      width: auto;
+      display: block
+    }
+
+    .tab-app-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #9EC0FF;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(77, 141, 255, .14);
+      border: 1px solid rgba(77, 141, 255, .32);
+      white-space: nowrap
+    }
+
+    .tab-towers {
+      display: inline-flex;
+      gap: 4px;
+      padding: 2px;
+      border-radius: 8px;
+      background: #0A111F;
+      border: 1px solid rgba(141, 180, 255, .14);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted)
+    }
+
+    .tab-towers span {
+      padding: 3px 9px;
+      border-radius: 6px;
+      white-space: nowrap
+    }
+
+    .tab-towers span.act {
+      background: var(--accent);
+      color: var(--accent-ink)
+    }
+
+    .tab-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px
+    }
+
+    .tab-stat {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(15, 23, 38, .85);
+      border: 1px solid rgba(141, 180, 255, .14)
+    }
+
+    .tab-stat .k {
+      font-size: 11px;
+      color: var(--muted)
+    }
+
+    .tab-stat b {
+      font-size: 17px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15
+    }
+
+    .tab-stat.is-free b {
+      color: #84B4FF
+    }
+
+    .tab-stat.is-hold b {
+      color: var(--hold)
+    }
+
+    .tab-stat.is-sold b {
+      color: #8E9CB6
+    }
+
+    .tab-grid-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(13, 20, 34, .82);
+      border: 1px solid rgba(141, 180, 255, .14)
+    }
+
+    .tab-grid-hd {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      font-weight: 700;
+      color: #DCE6F7
+    }
+
     .legend {
       display: flex;
-      gap: 14px;
+      gap: 10px;
       flex-wrap: wrap;
-      font-size: 13px;
+      font-size: 11px;
+      font-weight: 500;
       color: var(--muted)
     }
 
     .legend i {
       display: inline-block;
-      width: 12px;
-      height: 12px;
-      border-radius: 4px;
-      margin-right: 6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 5px;
       vertical-align: -1px
     }
 
@@ -1322,28 +1536,35 @@
 
     .units {
       display: grid;
-      grid-template-columns: 44px repeat(6, minmax(0, 1fr));
+      grid-template-columns: 36px repeat(6, minmax(0, 1fr));
       gap: 6px;
       align-items: center
     }
 
     .units .fl {
-      font-size: 13px;
+      font-size: 12px;
+      font-weight: 700;
       color: var(--muted);
       font-variant-numeric: tabular-nums
     }
 
     .u {
-      min-height: 40px;
-      border-radius: 9px;
-      border: 2px solid var(--accent);
-      background: transparent;
+      min-height: 36px;
+      border-radius: 8px;
+      border: 1.5px solid var(--accent);
+      background: rgba(77, 141, 255, .08);
       color: var(--fg);
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       font-variant-numeric: tabular-nums;
-      padding: 0
+      padding: 0;
+      transition: transform .15s ease, background .2s ease, border-color .2s ease
+    }
+
+    .u:not(:disabled):not(.hold):hover {
+      background: rgba(77, 141, 255, .22);
+      transform: translateY(-1px)
     }
 
     .u.hold {
@@ -1360,8 +1581,191 @@
     }
 
     .u.sel {
-      outline: 3px solid #fff;
+      outline: 2.5px solid #fff;
       outline-offset: 2px
+    }
+
+    .tab-detail {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(14, 22, 38, .92);
+      border: 1px solid rgba(141, 180, 255, .18)
+    }
+
+    .tab-detail-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px
+    }
+
+    .tab-detail-top strong {
+      font-size: 15px;
+      font-weight: 800;
+      color: #FFFFFF
+    }
+
+    .tab-u-sub {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4
+    }
+
+    .tab-specs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px
+    }
+
+    .tab-specs div {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      background: #0A111E;
+      border: 1px solid rgba(141, 180, 255, .12)
+    }
+
+    .tab-specs span {
+      font-size: 10.5px;
+      color: var(--muted)
+    }
+
+    .tab-specs b {
+      font-size: 12px;
+      font-weight: 700;
+      color: #EDF3FF
+    }
+
+    .tab-sync-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap
+    }
+
+    .tab-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #0A111E;
+      border: 1px solid rgba(141, 180, 255, .18);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      transition: border-color .25s ease, color .25s ease, background .25s ease
+    }
+
+    .tab-pill .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #53627D
+    }
+
+    .tab-pill.is-on {
+      border-color: rgba(103, 217, 154, .55);
+      background: rgba(103, 217, 154, .10);
+      color: #DDF8E9
+    }
+
+    .tab-pill.is-on .dot {
+      background: #67D99A;
+      box-shadow: 0 0 8px rgba(103, 217, 154, .9)
+    }
+
+    .tab-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(141, 180, 255, .12)
+    }
+
+    .tab-foot .sim-log {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+      flex: 1
+    }
+
+    .tab-nav {
+      margin-top: auto;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(141, 180, 255, .12);
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #7D8CA8
+    }
+
+    .tab-nav span {
+      padding: 5px 4px;
+      border-radius: 7px
+    }
+
+    .tab-nav span.act {
+      color: #FFFFFF;
+      background: rgba(77, 141, 255, .20);
+      border: 1px solid rgba(77, 141, 255, .36)
+    }
+
+    .tab-homebar {
+      display: flex;
+      justify-content: center;
+      padding-top: 2px
+    }
+
+    .tab-homebar span {
+      width: 96px;
+      height: 3.5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .28)
+    }
+
+    @media (max-width:560px) {
+      .panel-tablet {
+        padding: 14px
+      }
+      .tablet-device {
+        padding: 13px 8px 9px;
+        border-radius: 20px
+      }
+      .tablet-screen {
+        padding: 9px 10px 7px;
+        border-radius: 13px
+      }
+      .tab-osbar {
+        font-size: 10px
+      }
+      .tab-appbar {
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 7px 8px
+      }
+      .tab-brand img {
+        height: 11px
+      }
+      .tab-towers span {
+        padding: 3px 7px
+      }
+      .units {
+        grid-template-columns: 28px repeat(6, minmax(0, 1fr));
+        gap: 4px
+      }
+      .tab-specs {
+        grid-template-columns: minmax(0, 1fr)
+      }
     }
 
     .outs {
@@ -1369,60 +1773,483 @@
       gap: 14px
     }
 
-    .model {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 4px;
-      padding: 14px;
+    .model-stage {
+      position: relative;
       border-radius: 14px;
-      background: #0B111C;
+      overflow: hidden;
+      aspect-ratio: 16/10;
+      background: #070B12;
       border: 1px solid var(--line)
     }
 
-    .model span {
-      height: 14px;
-      border-radius: 3px;
-      background: #1C2537;
-      transition: background .3s, box-shadow .3s
+    .model-bg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(.78) contrast(1.06);
+      transition: filter .35s
     }
 
-    .model span.on {
-      background: #FFE9A8;
-      box-shadow: 0 0 14px 4px rgba(255, 214, 102, .8)
+    .model-stage.active .model-bg {
+      filter: brightness(.74) contrast(1.10)
+    }
+
+    .model-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      mix-blend-mode: screen
+    }
+
+    .m-led {
+      position: absolute;
+      border-radius: 1.5px;
+      opacity: 0;
+      transition: opacity .28s ease, box-shadow .28s ease, background .28s ease
+    }
+
+    .m-led.floor-lit {
+      opacity: .55;
+      background: radial-gradient(ellipse at center, rgba(255, 224, 150, .82) 0%, rgba(255, 196, 92, .45) 65%, transparent 100%);
+      box-shadow: 0 0 6px 1px rgba(255, 200, 96, .45)
+    }
+
+    .m-led.on {
+      opacity: 1;
+      background: radial-gradient(ellipse at center, #FFFDF0 0%, #FFE494 55%, rgba(255, 196, 72, .85) 100%);
+      box-shadow: 0 0 6px 2px rgba(255, 240, 178, .95), 0 0 16px 5px rgba(255, 198, 76, .75), 0 0 28px 9px rgba(255, 170, 44, .38)
     }
 
     .led {
       position: relative;
       border-radius: 14px;
       overflow: hidden;
-      aspect-ratio: 16/7;
-      background: #000
+      aspect-ratio: 16/9;
+      background: #05080F;
+      border: 1px solid var(--line)
     }
 
-    .led img {
+    .led-room {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: .35;
-      transition: opacity .4s
+      display: block
     }
 
-    .led.on img {
-      opacity: 1
-    }
-
-    .led .lbl {
+    .led-screen {
       position: absolute;
-      left: 12px;
-      bottom: 10px;
-      right: 12px;
-      font-size: 13px;
+      left: 24.15%;
+      top: 22.5%;
+      width: 51.7%;
+      height: 52.8%;
+      overflow: hidden;
+      border-radius: 2px;
+      background: #090E17;
+      container-type: inline-size;
+      box-shadow: inset 0 0 12px rgba(0, 0, 0, .55);
+      transition: box-shadow .4s
+    }
+
+    .led.on .led-screen {
+      box-shadow: 0 0 28px rgba(77, 141, 255, .45), 0 0 10px rgba(255, 255, 255, .18)
+    }
+
+    .led-app-cam {
+      position: absolute;
+      inset: 0;
+      transform-origin: 55% 58%;
+      transition: transform .55s cubic-bezier(.22, 1, .36, 1)
+    }
+
+    .led.on .led-app-cam {
+      transform: scale(1.09)
+    }
+
+    .led-app {
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      display: block;
+      filter: brightness(.95) contrast(1.06) saturate(1.08);
+      transition: filter .4s
+    }
+
+    .led.on .led-app {
+      filter: brightness(1.16) contrast(1.08) saturate(1.14)
+    }
+
+    .led-3d-floor {
+      position: absolute;
+      left: 38.75%;
+      width: 16.55%;
+      border-radius: 1px;
+      background: rgba(64, 156, 255, .30);
+      border: 1px solid rgba(145, 212, 255, .90);
+      box-shadow: 0 0 8px rgba(77, 166, 255, .65);
+      pointer-events: none;
+      transition: top .3s ease, height .3s ease
+    }
+
+    .led-3d-unit {
+      position: absolute;
+      border-radius: 1px;
+      background: rgba(125, 224, 255, .92);
+      border: 1px solid #E6FAFF;
+      box-shadow: 0 0 6px 2px rgba(95, 205, 255, .92), 0 0 14px 4px rgba(77, 155, 255, .65);
+      pointer-events: none;
+      transition: left .25s ease, top .25s ease, width .25s ease, height .25s ease, background .3s, box-shadow .3s
+    }
+
+    .led-3d-unit.hold {
+      background: #FFE082;
+      border-color: #FFF8D6;
+      box-shadow: 0 0 7px 2px rgba(255, 224, 130, .96), 0 0 16px 5px rgba(255, 181, 71, .75)
+    }
+
+    .led-app-ui {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      font-family: inherit
+    }
+
+    .ue-daynight {
+      position: absolute;
+      left: 50%;
+      top: 2.2%;
+      transform: translateX(-50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 1.4cqw;
+      padding: .65cqw .95cqw;
+      border-radius: 999px;
+      background: rgba(20, 26, 34, .70);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, .14)
+    }
+
+    .ue-sun,
+    .ue-moon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 3.1cqw;
+      height: 3.1cqw;
+      border-radius: 999px
+    }
+
+    .ue-sun {
+      background: radial-gradient(circle, #FFD84D 0%, #F59E0B 100%);
+      color: #FFF7D6;
+      box-shadow: 0 0 1.6cqw rgba(255, 196, 48, .85)
+    }
+
+    .ue-moon {
+      color: rgba(210, 222, 240, .55)
+    }
+
+    .ue-sun svg,
+    .ue-moon svg {
+      width: 2.0cqw;
+      height: 2.0cqw
+    }
+
+    .ue-filter {
+      position: absolute;
+      left: 1.8%;
+      top: 14%;
+      width: 22.8%;
+      padding: 2.1cqw 2.0cqw;
+      border-radius: 1.8cqw;
+      background: rgba(14, 21, 32, .72);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(130, 210, 240, .24);
+      color: #EAF3FC
+    }
+
+    .ue-filter-hd {
+      font-size: 2.05cqw;
+      font-weight: 700;
+      color: #54C6EB;
+      margin-bottom: 1.4cqw;
+      white-space: nowrap
+    }
+
+    .ue-floor-hd {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 1.65cqw;
+      color: #D2DFEE;
+      margin-bottom: 1.0cqw;
+      white-space: nowrap
+    }
+
+    .ue-arrows {
+      display: inline-flex;
+      gap: .7cqw
+    }
+
+    .ue-arrows i {
+      font-style: normal;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.4cqw;
+      height: 2.4cqw;
+      border-radius: 999px;
+      border: 1px solid rgba(110, 185, 235, .45);
+      background: rgba(28, 46, 72, .55);
+      font-size: 1.4cqw;
+      color: #9BD9F5
+    }
+
+    .ue-floors {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: .45cqw
+    }
+
+    .ue-fl-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.4cqw;
+      height: 2.4cqw;
+      border-radius: 999px;
+      font-size: 1.45cqw;
+      font-weight: 700;
+      color: #C7D6EA;
+      background: rgba(255, 255, 255, .06);
+      border: 1px solid rgba(180, 210, 240, .18);
+      transition: all .25s ease
+    }
+
+    .ue-fl-dot.act {
+      color: #062133;
+      background: radial-gradient(circle, #53E2FF 0%, #1AA3D8 100%);
+      border-color: #A6F2FF;
+      box-shadow: 0 0 1.4cqw rgba(60, 215, 255, .85)
+    }
+
+    .ue-divider {
+      height: 1px;
+      background: rgba(145, 200, 235, .20);
+      margin: 1.4cqw 0 1.1cqw
+    }
+
+    .ue-type-lbl {
+      font-size: 1.65cqw;
+      color: #D2DFEE;
+      margin-bottom: 1.0cqw
+    }
+
+    .ue-types {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .85cqw
+    }
+
+    .ue-type-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5cqw;
+      padding: .7cqw 1.05cqw;
+      border-radius: 999px;
+      background: rgba(22, 32, 46, .68);
+      border: 1px solid rgba(160, 205, 235, .24);
+      font-size: 1.5cqw;
       font-weight: 600;
-      background: rgba(10, 14, 20, .8);
-      padding: 6px 10px;
-      border-radius: 8px;
-      width: max-content;
-      max-width: calc(100% - 24px)
+      color: #D9E5F5;
+      white-space: nowrap;
+      transition: all .25s ease
+    }
+
+    .ue-type-top {
+      grid-column: span 2;
+      justify-self: center;
+      width: 58%
+    }
+
+    .ue-type-pill i {
+      width: 1.25cqw;
+      height: 1.25cqw;
+      border-radius: 999px;
+      flex-shrink: 0
+    }
+
+    .dot-deluxe {
+      background: #F6C7D4
+    }
+
+    .dot-suite {
+      background: #8DF2D8
+    }
+
+    .dot-gsuite {
+      background: #F3EC86
+    }
+
+    .ue-type-pill.act {
+      background: rgba(26, 152, 182, .42);
+      border-color: #5CE4FA;
+      color: #FFFFFF;
+      box-shadow: 0 0 1.1cqw rgba(58, 216, 238, .48)
+    }
+
+    .ue-unit-info {
+      position: absolute;
+      right: 1.6%;
+      top: 22%;
+      width: 18.2%;
+      padding: 1.8cqw 1.7cqw;
+      border-radius: 1.6cqw;
+      background: rgba(12, 18, 28, .80);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(90, 210, 240, .32);
+      color: #EAF3FC
+    }
+
+    .ue-unit-info[hidden],
+    .ue-back[hidden] {
+      display: none !important
+    }
+
+    .ue-info-hd {
+      font-size: 1.85cqw;
+      font-weight: 700;
+      color: #54C6EB;
+      padding-bottom: .75cqw;
+      margin-bottom: .85cqw;
+      border-bottom: 1px solid rgba(120, 200, 235, .22);
+      white-space: nowrap
+    }
+
+    .ue-info-list {
+      display: flex;
+      flex-direction: column;
+      gap: .55cqw;
+      font-size: 1.55cqw;
+      line-height: 1.25;
+      color: #DCE8F6
+    }
+
+    .ue-info-list b {
+      color: #FFFFFF;
+      font-weight: 700
+    }
+
+    .ue-st-free {
+      color: #5CE4FA;
+      font-weight: 700
+    }
+
+    .ue-st-hold {
+      color: #FFD575;
+      font-weight: 700
+    }
+
+    .ue-btn-sample {
+      margin-top: 1.2cqw;
+      padding: .65cqw 1.0cqw;
+      border-radius: 999px;
+      text-align: center;
+      font-size: 1.45cqw;
+      font-weight: 700;
+      letter-spacing: .04em;
+      color: #E6FBFF;
+      background: rgba(24, 145, 178, .35);
+      border: 1px solid #48D6ED;
+      box-shadow: 0 0 1cqw rgba(72, 214, 237, .35)
+    }
+
+    .ue-back {
+      position: absolute;
+      left: 50%;
+      bottom: 13.5%;
+      transform: translateX(-50%);
+      padding: .65cqw 2.4cqw;
+      border-radius: 999px;
+      background: rgba(14, 30, 44, .76);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(88, 210, 238, .65);
+      font-size: 1.55cqw;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: #E8FAFF;
+      white-space: nowrap
+    }
+
+    .ue-dock {
+      position: absolute;
+      left: 50%;
+      bottom: 2.2%;
+      transform: translateX(-50%);
+      width: 68%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: .55cqw .9cqw;
+      border-radius: 999px;
+      background: rgba(14, 20, 30, .82);
+      backdrop-filter: blur(5px);
+      border: 1px solid rgba(145, 200, 230, .24);
+      font-size: 1.48cqw;
+      font-weight: 600;
+      color: #C4D2E4;
+      white-space: nowrap
+    }
+
+    .ue-dock span {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .55cqw;
+      padding: .55cqw .7cqw;
+      border-radius: 999px;
+      position: relative
+    }
+
+    .ue-dock span + span::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 22%;
+      height: 56%;
+      width: 1px;
+      background: rgba(180, 210, 235, .18)
+    }
+
+    .ue-dock span.act::before,
+    .ue-dock span.act + span::before {
+      display: none
+    }
+
+    .ue-dock span svg {
+      width: 1.65cqw;
+      height: 1.65cqw;
+      flex-shrink: 0
+    }
+
+    .ue-dock span.act {
+      color: #FFFFFF;
+      font-weight: 700;
+      background: rgba(26, 152, 182, .45);
+      border: 1px solid #3AD8EE;
+      box-shadow: 0 0 1.2cqw rgba(58, 216, 238, .45)
+    }
+
+    .led-screen-glare {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(255, 255, 255, .07) 0%, transparent 42%, transparent 100%);
+      pointer-events: none;
+      z-index: 3
     }
 
     .cart-line {
@@ -2254,26 +3081,137 @@
             <p class="lead">Chọn một căn còn trống trên tablet. Sa bàn, LED Wall và giỏ hàng phản hồi cùng lúc.</p>
           </div>
           <div class="sim">
-            <div class="panel">
-              <div class="panel-h"><b><span class="pn">1</span>Tablet sales · Tòa A</b>
-                <div class="legend"><span><i class="lg-free"></i>Còn</span><span><i class="lg-hold"></i>Giữ
-                    chỗ</span><span><i class="lg-sold"></i>Đã bán</span></div>
+            <div class="panel panel-tablet">
+              <div class="panel-h"><b><span class="pn">1</span>Tablet sales · Tòa A</b><span class="note">LAN Showroom · Đã kết nối</span></div>
+              <div class="tablet-device">
+                <span class="tablet-cam" aria-hidden="true"></span>
+                <div class="tablet-screen">
+                  <div class="tab-osbar" aria-hidden="true">
+                    <span>09:41 · Thứ Ba, 02/12</span>
+                    <span class="tab-os-right">LAN Showroom
+                      <svg width="13" height="10" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 4.5a10 10 0 0 1 14 0M3.8 7.5a6 6 0 0 1 8.4 0M6.8 10.3a1.8 1.8 0 0 1 2.4 0"/></svg>
+                      <span class="tab-bat"><i></i></span> 98%
+                    </span>
+                  </div>
+                  <div class="tab-appbar">
+                    <div class="tab-brand">
+                      <img src="img/rexon-white.png" alt="REXON" width="1208" height="200">
+                      <span class="tab-app-tag">Sales App</span>
+                    </div>
+                    <div class="tab-towers" aria-hidden="true"><span class="act">Tòa A</span><span>Tòa B</span></div>
+                  </div>
+                  <div class="tab-stats">
+                    <div class="tab-stat is-free"><span class="k">Còn trống</span><b id="tab-c-free">15</b></div>
+                    <div class="tab-stat is-hold"><span class="k">Giữ chỗ</span><b id="tab-c-hold">3</b></div>
+                    <div class="tab-stat is-sold"><span class="k">Đã bán</span><b id="tab-c-sold">6</b></div>
+                  </div>
+                  <div class="tab-grid-box">
+                    <div class="tab-grid-hd">
+                      <span>Bảng hàng Tòa A · Tầng 9–12</span>
+                      <div class="legend"><span><i class="lg-free"></i>Còn</span><span><i class="lg-hold"></i>Giữ chỗ</span><span><i class="lg-sold"></i>Đã bán</span></div>
+                    </div>
+                    <div class="units" id="units" role="group" aria-label="Chọn căn"></div>
+                  </div>
+                  <div class="tab-detail">
+                    <div class="tab-detail-top">
+                      <strong id="tab-u-code">Chưa chọn căn</strong>
+                      <span class="status" id="tab-u-st" hidden></span>
+                    </div>
+                    <p class="tab-u-sub" id="tab-u-sub">Chạm một căn viền xanh phía trên để đồng bộ Sa bàn &amp; LED Wall.</p>
+                    <div class="tab-specs">
+                      <div><span>Diện tích · Loại</span><b id="tab-sp-area">—</b></div>
+                      <div><span>Hướng view</span><b id="tab-sp-view">—</b></div>
+                      <div><span>Giá tham khảo</span><b id="tab-sp-price">—</b></div>
+                    </div>
+                    <div class="tab-sync-row">
+                      <span class="tab-pill" id="tab-sync-iot"><i class="dot" aria-hidden="true"></i><span>Sa bàn IoT: Đèn tắt</span></span>
+                      <span class="tab-pill" id="tab-sync-led"><i class="dot" aria-hidden="true"></i><span>LED Wall: Tổng quan</span></span>
+                    </div>
+                    <div class="tab-foot">
+                      <p class="sim-log" id="sim-log" aria-live="polite">Chọn một căn viền xanh để bắt đầu.</p>
+                      <button class="btn btn-ghost btn-sm" type="button" id="sim-reset">Đặt lại</button>
+                    </div>
+                  </div>
+                  <div class="tab-nav" aria-hidden="true">
+                    <span>Tổng quan</span><span class="act">Giỏ hàng</span><span>Sa bàn IoT</span><span>Khách hàng</span>
+                  </div>
+                  <div class="tab-homebar" aria-hidden="true"><span></span></div>
+                </div>
               </div>
-              <div class="units" id="units" role="group" aria-label="Chọn căn"></div>
-              <p class="sim-log" id="sim-log" aria-live="polite">Chọn một căn viền xanh để bắt đầu.</p>
-              <button class="btn btn-ghost btn-sm" type="button" id="sim-reset" style="align-self:flex-start">Đặt
-                lại</button>
             </div>
             <div class="outs">
               <div class="panel">
                 <div class="panel-h"><b><span class="pn">2</span>Sa bàn IoT</b><span class="note" id="model-lbl">Đèn
                     tắt</span></div>
-                <div class="model" id="model" aria-hidden="true"></div>
+                <div class="model-stage" id="model-stage">
+                  <img class="model-bg" src="media/giai-phap/GP-06_sa-ban-iot_16x10.jpg"
+                    alt="Sa bàn vật lý Tòa A đồng bộ đèn LED theo tầng và căn" width="1600" height="1000" loading="lazy"
+                    decoding="async">
+                  <div class="model-overlay" id="model" aria-hidden="true"></div>
+                </div>
               </div>
               <div class="panel">
-                <div class="panel-h"><b><span class="pn">3</span>LED Wall</b></div>
-                <div class="led" id="led"><img src="media/trang-chu/TC-13_quy-hoach-tien-ich_16x10.jpg" alt=""><span
-                    class="lbl" id="led-lbl">Chờ lệnh từ tablet</span></div>
+                <div class="panel-h"><b><span class="pn">3</span>LED Wall</b><span class="note" id="led-state">Chờ đồng
+                    bộ</span></div>
+                <div class="led" id="led">
+                  <img class="led-room" src="media/giai-phap/GP-07_led-wall-showroom_16x9.jpg"
+                    alt="Không gian thực tế Sales Gallery với màn hình LED Wall REXON" width="1600" height="900"
+                    loading="lazy" decoding="async">
+                  <div class="led-screen">
+                    <div class="led-app-cam" id="led-app-cam">
+                      <img class="led-app" id="led-app-img" src="media/trang-chu/TC-01_hero-bay-qua-du-an_16x9.jpg"
+                        alt="Ứng dụng 3D REXON trình chiếu trực tiếp trên LED Wall Sales Gallery" width="1920" height="1080"
+                        loading="lazy" decoding="async">
+                      <div class="led-3d-floor" id="led-3d-floor" hidden></div>
+                      <div class="led-3d-unit" id="led-3d-unit" hidden></div>
+                    </div>
+                    <div class="led-app-ui" aria-hidden="true">
+                      <div class="ue-daynight">
+                        <span class="ue-sun"><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="3.4"/><path d="M8 1v1.8M8 13.2V15M1 8h1.8M13.2 8H15M3.05 3.05l1.25 1.25M11.7 11.7l1.25 1.25M12.95 3.05l-1.25 1.25M4.3 11.7l-1.25 1.25" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>
+                        <span class="ue-moon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M10.8 10.6A4.8 4.8 0 0 1 5.4 5.2a4.8 4.8 0 1 0 5.4 5.4z"/></svg></span>
+                      </div>
+                      <div class="ue-filter">
+                        <div class="ue-filter-hd">Bộ lọc sản phẩm:</div>
+                        <div class="ue-floor-hd"><span>Tầng hiện tại</span><span class="ue-arrows"><i>←</i><i>→</i></span></div>
+                        <div class="ue-floors">
+                          <span class="ue-fl-dot" data-ue-fl="7">7</span>
+                          <span class="ue-fl-dot" data-ue-fl="8">8</span>
+                          <span class="ue-fl-dot" data-ue-fl="9">9</span>
+                          <span class="ue-fl-dot" data-ue-fl="10">10</span>
+                          <span class="ue-fl-dot" data-ue-fl="11">11</span>
+                          <span class="ue-fl-dot" data-ue-fl="12">12</span>
+                          <span class="ue-fl-dot" data-ue-fl="13">13</span>
+                        </div>
+                        <div class="ue-divider"></div>
+                        <div class="ue-type-lbl">Mẫu nhà</div>
+                        <div class="ue-types">
+                          <span class="ue-type-pill ue-type-top" data-ue-type="Deluxe">Deluxe<i class="dot-deluxe"></i></span>
+                          <span class="ue-type-pill" data-ue-type="Suite">Suite<i class="dot-suite"></i></span>
+                          <span class="ue-type-pill" data-ue-type="G.Suite">G.Suite<i class="dot-gsuite"></i></span>
+                        </div>
+                      </div>
+                      <div class="ue-unit-info" id="ue-unit-info" hidden>
+                        <div class="ue-info-hd">Thông tin căn:</div>
+                        <div class="ue-info-list">
+                          <div>Loại: <b id="ue-info-type">Suite</b></div>
+                          <div><span id="ue-info-st" class="ue-st-free">Còn hàng</span></div>
+                          <div>Giá: <b id="ue-info-price">3,68 tỷ</b></div>
+                          <div>Tầng: <b id="ue-info-floor">10</b> · <b id="ue-info-code">10A-02</b></div>
+                        </div>
+                        <div class="ue-btn-sample">NHÀ MẪU</div>
+                      </div>
+                      <div class="ue-back" id="ue-back" hidden>TRỞ VỀ</div>
+                      <div class="ue-dock">
+                        <span data-tab="overview" class="act"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2.5 7.2 8 2.8l5.5 4.4V13.5h-3.8V9.8H6.3v3.7H2.5z"/></svg>Tổng quan</span>
+                        <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="5"/><path d="M5.5 8h5M8 5.5v5"/></svg>Tiện ích</span>
+                        <span data-tab="product"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="3" width="10" height="10" rx="1.5"/><path d="M3 8h10M8 3v10"/></svg>Sản phẩm</span>
+                        <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="5.5" r="2.2"/><path d="M4 13c.4-2.2 2-3.5 4-3.5s3.6 1.3 4 3.5"/></svg>Tham quan</span>
+                        <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M8 13.8s4-3.6 4-6.8a4 4 0 1 0-8 0c0 3.2 4 6.8 4 6.8z"/><circle cx="8" cy="7" r="1.3"/></svg>Liên kết vùng</span>
+                      </div>
+                    </div>
+                    <div class="led-screen-glare" aria-hidden="true"></div>
+                  </div>
+                </div>
               </div>
               <div class="panel">
                 <div class="panel-h"><b><span class="pn">4</span>Giỏ hàng · CRM</b><span class="note">Đồng bộ mọi
@@ -2400,8 +3338,10 @@
                 poster="media/tinh-nang/TN-01_di-bo-can-ho_16x9.jpg">
                 <source data-src="media/tinh-nang/TN-01_di-bo-can-ho_16x9.mp4" type="video/mp4">
               </video></div>
-            <div class="media"><img src="media/tinh-nang/TN-02_tien-ich-giao-thong_4x3.jpg"
-                alt="Bản đồ tiện ích và thời gian di chuyển" loading="lazy"></div>
+            <div class="media" style="aspect-ratio:16/9"><video muted loop playsinline preload="none" data-lazy-video
+                poster="media/tinh-nang/TN-02_lien-ket-vung_16x9.jpg">
+                <source data-src="media/tinh-nang/TN-02_lien-ket-vung_16x9.mp4" type="video/mp4">
+              </video></div>
           </div>
           <div class="feat-items">
             <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
@@ -3261,13 +4201,172 @@
       const floors = [12, 11, 10, 9], cols = 6;
       const init = { '12-1': 'sold', '12-4': 'sold', '11-2': 'sold', '11-3': 'hold', '10-1': 'sold', '10-6': 'sold', '9-3': 'sold', '9-5': 'hold', '12-2': 'hold' };
       const views = ['hướng sông', 'hướng công viên', 'hướng nội khu', 'hướng thành phố'];
+      const unitTypes = ['Deluxe', 'Suite', 'G.Suite', 'G.Suite', 'Suite', 'Deluxe'];
+      const areas = ['Deluxe · 68 m²', 'Suite · 72 m²', 'G.Suite · 78 m²', 'G.Suite · 86 m²', 'Suite · 72 m²', 'Deluxe · 68 m²'];
+      const prices = ['3,45 tỷ', '3,68 tỷ', '4,12 tỷ', '4,85 tỷ', '3,72 tỷ', '3,48 tỷ'];
+      const floorBands = {
+        12: { top: '57.50%', height: '1.35%' },
+        11: { top: '59.05%', height: '1.35%' },
+        10: { top: '60.60%', height: '1.35%' },
+        9: { top: '62.15%', height: '1.35%' }
+      };
+      const bayCols = {
+        1: { left: '26.20%', width: '3.80%' },
+        2: { left: '32.35%', width: '3.15%' },
+        3: { left: '35.80%', width: '3.15%' },
+        4: { left: '39.25%', width: '3.05%' },
+        5: { left: '44.65%', width: '2.25%' },
+        6: { left: '47.15%', width: '2.10%' }
+      };
+      const ledFloorBands = {
+        12: { top: '53.95%', height: '1.20%' },
+        11: { top: '55.25%', height: '1.20%' },
+        10: { top: '56.55%', height: '1.20%' },
+        9: { top: '57.85%', height: '1.20%' }
+      };
+      const ledBayCols = {
+        1: { left: '38.90%', width: '3.40%' },
+        2: { left: '43.60%', width: '2.15%' },
+        3: { left: '45.95%', width: '2.15%' },
+        4: { left: '48.30%', width: '2.05%' },
+        5: { left: '51.85%', width: '1.65%' },
+        6: { left: '53.65%', width: '1.55%' }
+      };
       let state = {}, sel = null;
-      const unitsEl = document.getElementById('units'), model = document.getElementById('model'), led = document.getElementById('led'), ledLbl = document.getElementById('led-lbl'), cart = document.getElementById('cart'), log = document.getElementById('sim-log'), mLbl = document.getElementById('model-lbl');
-      function code(f, c) { return `${f}A-${String(c).padStart(2, '0')}` }
+      const unitsEl = document.getElementById('units');
+      const model = document.getElementById('model');
+      const modelStage = document.getElementById('model-stage');
+      const led = document.getElementById('led');
+      const ledState = document.getElementById('led-state');
+      const led3dFloor = document.getElementById('led-3d-floor');
+      const led3dUnit = document.getElementById('led-3d-unit');
+      const ueFloorDots = document.querySelectorAll('[data-ue-fl]');
+      const ueTypePills = document.querySelectorAll('[data-ue-type]');
+      const ueUnitInfo = document.getElementById('ue-unit-info');
+      const ueInfoType = document.getElementById('ue-info-type');
+      const ueInfoSt = document.getElementById('ue-info-st');
+      const ueInfoPrice = document.getElementById('ue-info-price');
+      const ueInfoFloor = document.getElementById('ue-info-floor');
+      const ueInfoCode = document.getElementById('ue-info-code');
+      const ueBack = document.getElementById('ue-back');
+      const ueDockTabs = document.querySelectorAll('.ue-dock [data-tab]');
+      const tabCFree = document.getElementById('tab-c-free');
+      const tabCHold = document.getElementById('tab-c-hold');
+      const tabCSold = document.getElementById('tab-c-sold');
+      const tabUCode = document.getElementById('tab-u-code');
+      const tabUSt = document.getElementById('tab-u-st');
+      const tabUSub = document.getElementById('tab-u-sub');
+      const tabSpArea = document.getElementById('tab-sp-area');
+      const tabSpView = document.getElementById('tab-sp-view');
+      const tabSpPrice = document.getElementById('tab-sp-price');
+      const tabSyncIot = document.getElementById('tab-sync-iot');
+      const tabSyncLed = document.getElementById('tab-sync-led');
+      const cart = document.getElementById('cart');
+      const log = document.getElementById('sim-log');
+      const mLbl = document.getElementById('model-lbl');
+      const simReset = document.getElementById('sim-reset');
+      function code(f, c) { return `${f}A-${String(c).padStart(2, '0')}`; }
+      function syncTabletApp(counts) {
+        if (tabCFree) tabCFree.textContent = counts.free;
+        if (tabCHold) tabCHold.textContent = counts.hold;
+        if (tabCSold) tabCSold.textContent = counts.sold;
+        if (!sel) {
+          if (tabUCode) tabUCode.textContent = 'Chưa chọn căn';
+          if (tabUSt) { tabUSt.hidden = true; tabUSt.textContent = ''; tabUSt.className = 'status'; }
+          if (tabUSub) tabUSub.textContent = 'Chạm một căn viền xanh phía trên để đồng bộ Sa bàn & LED Wall.';
+          if (tabSpArea) tabSpArea.textContent = '—';
+          if (tabSpView) tabSpView.textContent = '—';
+          if (tabSpPrice) tabSpPrice.textContent = '—';
+          if (tabSyncIot) {
+            tabSyncIot.classList.remove('is-on');
+            const lbl = tabSyncIot.querySelector('span');
+            if (lbl) lbl.textContent = 'Sa bàn IoT: Đèn tắt';
+          }
+          if (tabSyncLed) {
+            tabSyncLed.classList.remove('is-on');
+            const lbl = tabSyncLed.querySelector('span');
+            if (lbl) lbl.textContent = 'LED Wall: Tổng quan';
+          }
+          return;
+        }
+        const [f, c] = sel.split('-').map(Number);
+        const id = code(f, c);
+        const st = state[sel] || 'free';
+        const v = views[(c - 1) % 4];
+        if (tabUCode) tabUCode.textContent = `Căn ${id} · Tầng ${f}`;
+        if (tabUSt) {
+          tabUSt.hidden = false;
+          tabUSt.textContent = st === 'hold' ? 'Giữ chỗ' : 'Còn';
+          tabUSt.className = 'status ' + (st === 'hold' ? 'st-hold' : 'st-free');
+        }
+        if (tabUSub) tabUSub.textContent = 'Đang đồng bộ thời gian thực tới Sa bàn vật lý, LED Wall & CRM';
+        if (tabSpArea) tabSpArea.textContent = areas[c - 1];
+        if (tabSpView) tabSpView.textContent = v.charAt(0).toUpperCase() + v.slice(1);
+        if (tabSpPrice) tabSpPrice.textContent = prices[c - 1];
+        if (tabSyncIot) {
+          tabSyncIot.classList.add('is-on');
+          const lbl = tabSyncIot.querySelector('span');
+          if (lbl) lbl.textContent = `Sa bàn IoT: LED ${id} ON`;
+        }
+        if (tabSyncLed) {
+          tabSyncLed.classList.add('is-on');
+          const lbl = tabSyncLed.querySelector('span');
+          if (lbl) lbl.textContent = `LED Wall: 3D ${id}`;
+        }
+      }
+      function syncLedApp() {
+        const counts = { free: 0, hold: 0, sold: 0 };
+        floors.forEach(f => { for (let c = 1; c <= cols; c++) counts[state[f + '-' + c] || 'free']++; });
+        syncTabletApp(counts);
+        if (!sel) {
+          if (led3dFloor) led3dFloor.hidden = true;
+          if (led3dUnit) { led3dUnit.hidden = true; led3dUnit.classList.remove('hold'); }
+          ueFloorDots.forEach(d => d.classList.remove('act'));
+          ueTypePills.forEach(p => p.classList.remove('act'));
+          if (ueUnitInfo) ueUnitInfo.hidden = true;
+          if (ueBack) ueBack.hidden = true;
+          ueDockTabs.forEach(t => t.classList.toggle('act', t.dataset.tab === 'overview'));
+          return;
+        }
+        const [f, c] = sel.split('-').map(Number);
+        const id = code(f, c);
+        const st = state[sel] || 'free';
+        const uType = unitTypes[c - 1];
+        const fBand = ledFloorBands[f];
+        const uBay = ledBayCols[c];
+        if (led3dFloor && fBand) {
+          led3dFloor.hidden = false;
+          led3dFloor.style.top = fBand.top;
+          led3dFloor.style.height = fBand.height;
+        }
+        if (led3dUnit && fBand && uBay) {
+          led3dUnit.hidden = false;
+          led3dUnit.style.left = uBay.left;
+          led3dUnit.style.top = fBand.top;
+          led3dUnit.style.width = uBay.width;
+          led3dUnit.style.height = fBand.height;
+          led3dUnit.classList.toggle('hold', st === 'hold');
+        }
+        ueFloorDots.forEach(d => d.classList.toggle('act', Number(d.dataset.ueFl) === f));
+        ueTypePills.forEach(p => p.classList.toggle('act', p.dataset.ueType === uType));
+        if (ueUnitInfo) ueUnitInfo.hidden = false;
+        if (ueBack) ueBack.hidden = false;
+        if (ueInfoType) ueInfoType.textContent = uType;
+        if (ueInfoSt) {
+          ueInfoSt.textContent = st === 'hold' ? 'Đang giữ chỗ' : 'Còn hàng';
+          ueInfoSt.className = st === 'hold' ? 'ue-st-hold' : 'ue-st-free';
+        }
+        if (ueInfoPrice) ueInfoPrice.textContent = prices[c - 1];
+        if (ueInfoFloor) ueInfoFloor.textContent = String(f);
+        if (ueInfoCode) ueInfoCode.textContent = id;
+        ueDockTabs.forEach(t => t.classList.toggle('act', t.dataset.tab === 'product'));
+      }
       function render() {
         unitsEl.innerHTML = ''; model.innerHTML = '';
+        const selFloor = sel ? Number(sel.split('-')[0]) : null;
         floors.forEach(f => {
           const fl = document.createElement('span'); fl.className = 'fl'; fl.textContent = 'T' + f; unitsEl.appendChild(fl);
+          const band = floorBands[f];
           for (let c = 1; c <= cols; c++) {
             const k = f + '-' + c, st = state[k] || 'free';
             const b = document.createElement('button'); b.type = 'button'; b.className = 'u ' + (st === 'free' ? '' : st) + (sel === k ? ' sel' : '');
@@ -3275,23 +4374,43 @@
             b.setAttribute('aria-label', `Căn ${code(f, c)}: ${st === 'free' ? 'còn' : st === 'hold' ? 'giữ chỗ' : 'đã bán'}`);
             if (st === 'sold') b.disabled = true;
             unitsEl.appendChild(b);
-            const m = document.createElement('span'); if (sel === k) m.className = 'on'; model.appendChild(m);
+
+            const bay = bayCols[c];
+            const m = document.createElement('span');
+            m.className = 'm-led' + (sel === k ? ' on' : (selFloor === f ? ' floor-lit' : ''));
+            m.style.left = bay.left;
+            m.style.top = band.top;
+            m.style.width = bay.width;
+            m.style.height = band.height;
+            model.appendChild(m);
           }
         });
+        syncLedApp();
       }
-      function reset() { state = { ...init }; sel = null; led.classList.remove('on'); ledLbl.textContent = 'Chờ lệnh từ tablet'; cart.innerHTML = '<span>Chưa có căn được chọn</span>'; log.textContent = 'Chọn một căn viền xanh để bắt đầu.'; mLbl.textContent = 'Đèn tắt'; render(); }
+      function reset() {
+        state = { ...init }; sel = null;
+        if (modelStage) modelStage.classList.remove('active');
+        led.classList.remove('on');
+        if (ledState) ledState.textContent = 'Chờ đồng bộ';
+        cart.innerHTML = '<span>Chưa có căn được chọn</span>';
+        log.textContent = 'Chọn một căn viền xanh để bắt đầu.';
+        mLbl.textContent = 'Đèn tắt';
+        render();
+      }
       unitsEl.addEventListener('click', e => {
         const b = e.target.closest('.u'); if (!b || b.disabled) return;
         const k = b.dataset.k, [f, c] = k.split('-').map(Number), id = code(f, c);
         if (state[k] === 'hold' && sel !== k) { log.textContent = `Căn ${id} đang được sàn khác giữ chỗ.`; return; }
         sel = k; render();
-        mLbl.textContent = `Đèn căn ${id} sáng`;
-        led.classList.add('on'); ledLbl.textContent = `View từ ${id} · ${views[(c - 1) % 4]} (minh họa)`;
+        if (modelStage) modelStage.classList.add('active');
+        mLbl.textContent = `Tầng ${f} · Đèn căn ${id} sáng`;
+        led.classList.add('on');
+        if (ledState) ledState.textContent = `Đang chiếu 3D · ${id} · ${views[(c - 1) % 4]}`;
         cart.innerHTML = `<span><b>${id}</b> · Tòa A · Tầng ${f}</span><span class="status st-free">Còn</span>`;
         log.textContent = `Đã chọn ${id}. Sa bàn và LED Wall phản hồi; đang giữ chỗ…`;
         setTimeout(() => { if (sel !== k) return; state[k] = 'hold'; render(); cart.innerHTML = `<span><b>${id}</b> · Tòa A · Tầng ${f}</span><span class="status st-hold">Giữ chỗ</span>`; log.textContent = `Căn ${id} chuyển sang Giữ chỗ – mọi sàn cùng thấy.`; }, 900);
       });
-      document.getElementById('sim-reset').addEventListener('click', reset);
+      if (simReset) simReset.addEventListener('click', reset);
       reset();
 
       // web 360 jump cards
