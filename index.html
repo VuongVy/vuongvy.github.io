@@ -1244,8 +1244,9 @@
     /* SOLUTION: sync simulator */
     .sim {
       display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-      gap: 20px
+      grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start
     }
 
     @media (max-width:900px) {
@@ -1258,18 +1259,30 @@
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--r-lg);
-      padding: 20px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
       min-width: 0
+    }
+
+    .panel-tablet {
+      background: transparent;
+      border: none;
+      padding: 0;
+      gap: 10px
+    }
+
+    .outs .panel {
+      padding: 14px 16px;
+      gap: 10px
     }
 
     .panel-h {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap
     }
 
@@ -1279,103 +1292,103 @@
 
     .pn {
       display: inline-flex;
-      width: 26px;
-      height: 26px;
+      width: 24px;
+      height: 24px;
       border-radius: 999px;
       background: var(--accent);
       color: var(--accent-ink);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 800;
       align-items: center;
       justify-content: center;
       margin-right: 8px
     }
 
-    .tablet-device {
+    .ipad-hand-stage {
       position: relative;
-      flex: 1;
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      container-type: inline-size;
+      background: #0E1420;
+      border: 1px solid rgba(141, 180, 255, .12)
+    }
+
+    .ipad-stage-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+      pointer-events: none
+    }
+
+    .ipad-live-screen {
+      position: absolute;
+      left: 17.75%;
+      top: 6.61%;
+      width: 64.40%;
+      height: 69.86%;
+      border-radius: 2.2cqi;
+      background: radial-gradient(circle at 20% 0%, rgba(77, 141, 255, .16), transparent 50%), #070C16;
+      padding: 2.1cqi 2.4cqi 1.3cqi;
       display: flex;
       flex-direction: column;
-      padding: 15px 12px 12px;
-      border-radius: 26px;
-      background: linear-gradient(145deg, #2b3549 0%, #121824 52%, #232c3d 100%);
-      border: 1px solid rgba(255, 255, 255, .14);
-      box-shadow: 0 22px 48px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .16), inset 0 -1px 0 rgba(0, 0, 0, .6)
+      gap: 1.6cqi;
+      overflow: hidden;
+      box-sizing: border-box
     }
 
-    .tablet-device::before {
-      content: "";
+    .ipad-glass-glare {
       position: absolute;
-      top: 72px;
-      right: -2px;
-      width: 2px;
-      height: 36px;
-      border-radius: 2px;
-      background: rgba(141, 180, 255, .28)
-    }
-
-    .tablet-cam {
-      position: absolute;
-      top: 5px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 6px;
-      height: 6px;
-      border-radius: 999px;
-      background: #060911;
-      box-shadow: inset 0 0 0 1px rgba(141, 180, 255, .28), 0 0 0 2px rgba(0, 0, 0, .35)
-    }
-
-    .tablet-screen {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding: 10px 14px 8px;
-      border-radius: 16px;
-      background: radial-gradient(circle at 18% 0%, rgba(77, 141, 255, .15), transparent 48%), #080E1A;
-      border: 1px solid rgba(141, 180, 255, .16);
-      overflow: hidden
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(128deg, rgba(255, 255, 255, .05) 0%, rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, .02) 100%);
+      pointer-events: none;
+      z-index: 4
     }
 
     .tab-osbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      font-size: 11px;
+      gap: 1cqi;
+      font-size: clamp(9px, 1.85cqi, 11.5px);
       font-weight: 600;
-      color: #8E9CB6;
-      padding-bottom: 4px
+      color: #96A4BE;
+      padding: 0 .4cqi;
+      line-height: 1
     }
 
     .tab-os-right {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: .9cqi;
       white-space: nowrap
     }
 
     .tab-bat {
       display: inline-flex;
       align-items: center;
-      width: 18px;
-      height: 9px;
+      width: 2.8cqi;
+      min-width: 14px;
+      height: 1.4cqi;
+      min-height: 7px;
       padding: 1px;
-      border-radius: 2.5px;
-      border: 1px solid rgba(142, 156, 182, .7);
+      border-radius: 2px;
+      border: 1px solid rgba(150, 164, 190, .75);
       position: relative
     }
 
     .tab-bat::after {
       content: "";
       position: absolute;
-      right: -3px;
-      top: 2px;
+      right: -2.5px;
+      top: 50%;
+      transform: translateY(-50%);
       width: 1.5px;
-      height: 3px;
+      height: 45%;
       border-radius: 0 1px 1px 0;
-      background: rgba(142, 156, 182, .7)
+      background: rgba(150, 164, 190, .75)
     }
 
     .tab-bat i {
@@ -1390,51 +1403,45 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      padding: 8px 10px;
-      border-radius: 11px;
-      background: rgba(16, 25, 42, .85);
+      gap: 1.2cqi;
+      padding: 1.3cqi 1.6cqi;
+      border-radius: 1.6cqi;
+      background: rgba(15, 24, 42, .88);
       border: 1px solid rgba(141, 180, 255, .14)
     }
 
     .tab-brand {
       display: inline-flex;
-      align-items: center;
-      gap: 8px
+      align-items: center
     }
 
     .tab-brand img {
-      height: 13px;
+      height: clamp(9px, 1.9cqi, 12px);
       width: auto;
       display: block
     }
 
-    .tab-app-tag {
-      font-size: 11px;
-      font-weight: 700;
-      color: #9EC0FF;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: rgba(77, 141, 255, .14);
-      border: 1px solid rgba(77, 141, 255, .32);
-      white-space: nowrap
+    .tab-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 1cqi
     }
 
     .tab-towers {
       display: inline-flex;
-      gap: 4px;
-      padding: 2px;
-      border-radius: 8px;
+      gap: .4cqi;
+      padding: .35cqi;
+      border-radius: 1.2cqi;
       background: #0A111F;
       border: 1px solid rgba(141, 180, 255, .14);
-      font-size: 11px;
+      font-size: clamp(8.5px, 1.7cqi, 10.5px);
       font-weight: 700;
       color: var(--muted)
     }
 
     .tab-towers span {
-      padding: 3px 9px;
-      border-radius: 6px;
+      padding: .45cqi 1.2cqi;
+      border-radius: .9cqi;
       white-space: nowrap
     }
 
@@ -1443,87 +1450,79 @@
       color: var(--accent-ink)
     }
 
-    .tab-stats {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px
+    .tab-reset-btn {
+      padding: .55cqi 1.3cqi;
+      border-radius: 1.1cqi;
+      border: 1px solid rgba(141, 180, 255, .24);
+      background: rgba(15, 23, 38, .9);
+      color: #DCE6F7;
+      font-size: clamp(8.5px, 1.7cqi, 10.5px);
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      line-height: 1.15;
+      transition: border-color .15s, background .15s
     }
 
-    .tab-stat {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      padding: 8px 10px;
-      border-radius: 10px;
-      background: rgba(15, 23, 38, .85);
-      border: 1px solid rgba(141, 180, 255, .14)
-    }
-
-    .tab-stat .k {
-      font-size: 11px;
-      color: var(--muted)
-    }
-
-    .tab-stat b {
-      font-size: 17px;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      line-height: 1.15
-    }
-
-    .tab-stat.is-free b {
-      color: #84B4FF
-    }
-
-    .tab-stat.is-hold b {
-      color: var(--hold)
-    }
-
-    .tab-stat.is-sold b {
-      color: #8E9CB6
+    .tab-reset-btn:hover {
+      border-color: var(--accent);
+      background: rgba(77, 141, 255, .18)
     }
 
     .tab-grid-box {
+      flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      padding: 12px;
-      border-radius: 12px;
-      background: rgba(13, 20, 34, .82);
-      border: 1px solid rgba(141, 180, 255, .14)
+      justify-content: flex-start;
+      gap: 1.4cqi;
+      padding: 1.7cqi;
+      border-radius: 1.8cqi;
+      background: rgba(12, 19, 33, .88);
+      border: 1px solid rgba(141, 180, 255, .14);
+      min-height: 0
     }
 
     .tab-grid-hd {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 12px;
+      gap: 1cqi;
+      font-size: clamp(9.5px, 1.9cqi, 12px);
       font-weight: 700;
       color: #DCE6F7
     }
 
     .legend {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-size: 11px;
-      font-weight: 500;
-      color: var(--muted)
+      display: inline-flex;
+      gap: 1.5cqi;
+      font-size: clamp(9px, 1.75cqi, 11px);
+      font-weight: 600;
+      color: #C7D4EC;
+      font-variant-numeric: tabular-nums
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: .6cqi
+    }
+
+    .legend b {
+      font-weight: 800;
+      color: #FFFFFF
     }
 
     .legend i {
       display: inline-block;
-      width: 10px;
-      height: 10px;
-      border-radius: 3px;
-      margin-right: 5px;
-      vertical-align: -1px
+      width: 1.4cqi;
+      min-width: 7px;
+      height: 1.4cqi;
+      min-height: 7px;
+      border-radius: 2.5px
     }
 
     .lg-free {
-      border: 2px solid var(--accent)
+      border: 1.5px solid var(--accent)
     }
 
     .lg-hold {
@@ -1535,26 +1534,29 @@
     }
 
     .units {
+      flex: 1;
+      align-content: center;
       display: grid;
-      grid-template-columns: 36px repeat(6, minmax(0, 1fr));
-      gap: 6px;
+      grid-template-columns: 4.8cqi repeat(6, minmax(0, 1fr));
+      gap: 1.3cqi;
       align-items: center
     }
 
     .units .fl {
-      font-size: 12px;
+      font-size: clamp(9px, 1.8cqi, 11.5px);
       font-weight: 700;
       color: var(--muted);
       font-variant-numeric: tabular-nums
     }
 
     .u {
-      min-height: 36px;
-      border-radius: 8px;
+      height: 8.2cqi;
+      min-height: 22px;
+      border-radius: 1.2cqi;
       border: 1.5px solid var(--accent);
-      background: rgba(77, 141, 255, .08);
+      background: rgba(77, 141, 255, .09);
       color: var(--fg);
-      font-size: 12px;
+      font-size: clamp(9px, 1.9cqi, 12px);
       font-weight: 700;
       cursor: pointer;
       font-variant-numeric: tabular-nums;
@@ -1563,7 +1565,7 @@
     }
 
     .u:not(:disabled):not(.hold):hover {
-      background: rgba(77, 141, 255, .22);
+      background: rgba(77, 141, 255, .24);
       transform: translateY(-1px)
     }
 
@@ -1581,17 +1583,17 @@
     }
 
     .u.sel {
-      outline: 2.5px solid #fff;
-      outline-offset: 2px
+      outline: 2px solid #fff;
+      outline-offset: 1.5px
     }
 
     .tab-detail {
       display: flex;
       flex-direction: column;
-      gap: 9px;
-      padding: 12px;
-      border-radius: 12px;
-      background: rgba(14, 22, 38, .92);
+      gap: 1.2cqi;
+      padding: 1.6cqi;
+      border-radius: 1.8cqi;
+      background: rgba(14, 22, 38, .94);
       border: 1px solid rgba(141, 180, 255, .18)
     }
 
@@ -1599,178 +1601,65 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px
+      gap: 1cqi
     }
 
     .tab-detail-top strong {
-      font-size: 15px;
+      font-size: clamp(10.5px, 2.25cqi, 14px);
       font-weight: 800;
-      color: #FFFFFF
+      color: #FFFFFF;
+      line-height: 1.2
     }
 
-    .tab-u-sub {
-      margin: 0;
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.4
+    .tab-detail-top .status {
+      font-size: clamp(8.5px, 1.7cqi, 11px);
+      padding: .35cqi 1.2cqi
     }
 
     .tab-specs {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px
+      gap: 1.1cqi
     }
 
     .tab-specs div {
       display: flex;
       flex-direction: column;
-      gap: 2px;
-      padding: 7px 9px;
-      border-radius: 8px;
+      gap: .3cqi;
+      padding: 1.1cqi 1.3cqi;
+      border-radius: 1.2cqi;
       background: #0A111E;
-      border: 1px solid rgba(141, 180, 255, .12)
+      border: 1px solid rgba(141, 180, 255, .12);
+      min-width: 0
     }
 
     .tab-specs span {
-      font-size: 10.5px;
-      color: var(--muted)
+      font-size: clamp(8px, 1.55cqi, 10px);
+      color: var(--muted);
+      line-height: 1.1
     }
 
     .tab-specs b {
-      font-size: 12px;
+      font-size: clamp(9px, 1.85cqi, 11.5px);
       font-weight: 700;
-      color: #EDF3FF
-    }
-
-    .tab-sync-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap
-    }
-
-    .tab-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: #0A111E;
-      border: 1px solid rgba(141, 180, 255, .18);
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--muted);
-      transition: border-color .25s ease, color .25s ease, background .25s ease
-    }
-
-    .tab-pill .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 999px;
-      background: #53627D
-    }
-
-    .tab-pill.is-on {
-      border-color: rgba(103, 217, 154, .55);
-      background: rgba(103, 217, 154, .10);
-      color: #DDF8E9
-    }
-
-    .tab-pill.is-on .dot {
-      background: #67D99A;
-      box-shadow: 0 0 8px rgba(103, 217, 154, .9)
-    }
-
-    .tab-foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding-top: 8px;
-      border-top: 1px solid rgba(141, 180, 255, .12)
-    }
-
-    .tab-foot .sim-log {
-      margin: 0;
-      font-size: 12px;
-      color: var(--muted);
-      flex: 1
-    }
-
-    .tab-nav {
-      margin-top: auto;
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 6px;
-      padding-top: 8px;
-      border-top: 1px solid rgba(141, 180, 255, .12);
-      text-align: center;
-      font-size: 11px;
-      font-weight: 700;
-      color: #7D8CA8
-    }
-
-    .tab-nav span {
-      padding: 5px 4px;
-      border-radius: 7px
-    }
-
-    .tab-nav span.act {
-      color: #FFFFFF;
-      background: rgba(77, 141, 255, .20);
-      border: 1px solid rgba(77, 141, 255, .36)
+      color: #EDF3FF;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
     }
 
     .tab-homebar {
       display: flex;
       justify-content: center;
-      padding-top: 2px
+      padding-top: .3cqi
     }
 
     .tab-homebar span {
-      width: 96px;
-      height: 3.5px;
+      width: 18cqi;
+      height: .65cqi;
+      min-height: 3px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, .28)
-    }
-
-    @media (max-width:560px) {
-      .panel-tablet {
-        padding: 14px
-      }
-      .tablet-device {
-        padding: 13px 8px 9px;
-        border-radius: 20px
-      }
-      .tablet-screen {
-        padding: 9px 10px 7px;
-        border-radius: 13px
-      }
-      .tab-osbar {
-        font-size: 10px
-      }
-      .tab-appbar {
-        flex-wrap: wrap;
-        gap: 6px;
-        padding: 7px 8px
-      }
-      .tab-brand img {
-        height: 11px
-      }
-      .tab-towers span {
-        padding: 3px 7px
-      }
-      .units {
-        grid-template-columns: 28px repeat(6, minmax(0, 1fr));
-        gap: 4px
-      }
-      .tab-specs {
-        grid-template-columns: minmax(0, 1fr)
-      }
-    }
-
-    .outs {
-      display: grid;
-      gap: 14px
+      background: rgba(255, 255, 255, .32)
     }
 
     .model-stage {
@@ -3086,20 +2975,22 @@
       <section class="band" id="dong-bo">
         <div class="wrap sec">
           <div class="sec-head">
-            <div class="stack" style="gap:10px"><span class="eyebrow">IoT Interactive · Mô phỏng</span>
+            <div class="stack" style="gap:10px"><span class="eyebrow">IoT Interactive</span>
               <h2 class="h2">Một thao tác, ba phản hồi.</h2>
             </div>
-            <p class="lead">Chọn một căn còn trống trên tablet. Sa bàn, LED Wall và giỏ hàng phản hồi cùng lúc.</p>
+            <p class="lead">Chạm một căn trên iPad để xem đồng bộ.</p>
           </div>
           <div class="sim">
             <div class="panel panel-tablet">
-              <div class="panel-h"><b><span class="pn">1</span>Tablet sales · Tòa A</b><span class="note">LAN Showroom · Đã kết nối</span></div>
-              <div class="tablet-device">
-                <span class="tablet-cam" aria-hidden="true"></span>
-                <div class="tablet-screen">
+              <div class="panel-h"><b><span class="pn">1</span>iPad Sales</b></div>
+              <div class="ipad-hand-stage">
+                <img class="ipad-stage-img" src="media/giai-phap/GP-08_ipad-hand-stage.jpg"
+                  alt="Chuyên viên tư vấn cầm iPad chạy ứng dụng REXON Sales App" width="1080" height="1332" loading="lazy"
+                  decoding="async">
+                <div class="ipad-live-screen">
                   <div class="tab-osbar" aria-hidden="true">
-                    <span>09:41 · Thứ Ba, 02/12</span>
-                    <span class="tab-os-right">LAN Showroom
+                    <span>9:41</span>
+                    <span class="tab-os-right">
                       <svg width="13" height="10" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 4.5a10 10 0 0 1 14 0M3.8 7.5a6 6 0 0 1 8.4 0M6.8 10.3a1.8 1.8 0 0 1 2.4 0"/></svg>
                       <span class="tab-bat"><i></i></span> 98%
                     </span>
@@ -3107,53 +2998,42 @@
                   <div class="tab-appbar">
                     <div class="tab-brand">
                       <img src="img/rexon-white.png" alt="REXON" width="1208" height="200">
-                      <span class="tab-app-tag">Sales App</span>
                     </div>
-                    <div class="tab-towers" aria-hidden="true"><span class="act">Tòa A</span><span>Tòa B</span></div>
-                  </div>
-                  <div class="tab-stats">
-                    <div class="tab-stat is-free"><span class="k">Còn trống</span><b id="tab-c-free">15</b></div>
-                    <div class="tab-stat is-hold"><span class="k">Giữ chỗ</span><b id="tab-c-hold">3</b></div>
-                    <div class="tab-stat is-sold"><span class="k">Đã bán</span><b id="tab-c-sold">6</b></div>
+                    <div class="tab-actions">
+                      <div class="tab-towers" aria-hidden="true"><span class="act">Tòa A</span><span>Tòa B</span></div>
+                      <button class="tab-reset-btn" type="button" id="sim-reset">Đặt lại</button>
+                    </div>
                   </div>
                   <div class="tab-grid-box">
                     <div class="tab-grid-hd">
-                      <span>Bảng hàng Tòa A · Tầng 9–12</span>
-                      <div class="legend"><span><i class="lg-free"></i>Còn</span><span><i class="lg-hold"></i>Giữ chỗ</span><span><i class="lg-sold"></i>Đã bán</span></div>
+                      <span>Tầng 9–12</span>
+                      <div class="legend" aria-label="Thống kê giỏ hàng">
+                        <span><i class="lg-free"></i><b id="tab-c-free">15</b></span>
+                        <span><i class="lg-hold"></i><b id="tab-c-hold">3</b></span>
+                        <span><i class="lg-sold"></i><b id="tab-c-sold">6</b></span>
+                      </div>
                     </div>
                     <div class="units" id="units" role="group" aria-label="Chọn căn"></div>
                   </div>
                   <div class="tab-detail">
                     <div class="tab-detail-top">
-                      <strong id="tab-u-code">Chưa chọn căn</strong>
+                      <strong id="tab-u-code">Chọn căn</strong>
                       <span class="status" id="tab-u-st" hidden></span>
                     </div>
-                    <p class="tab-u-sub" id="tab-u-sub">Chạm một căn viền xanh phía trên để đồng bộ Sa bàn &amp; LED Wall.</p>
                     <div class="tab-specs">
-                      <div><span>Diện tích · Loại</span><b id="tab-sp-area">—</b></div>
-                      <div><span>Hướng view</span><b id="tab-sp-view">—</b></div>
-                      <div><span>Giá tham khảo</span><b id="tab-sp-price">—</b></div>
+                      <div><span>Diện tích</span><b id="tab-sp-area">—</b></div>
+                      <div><span>Hướng</span><b id="tab-sp-view">—</b></div>
+                      <div><span>Giá</span><b id="tab-sp-price">—</b></div>
                     </div>
-                    <div class="tab-sync-row">
-                      <span class="tab-pill" id="tab-sync-iot"><i class="dot" aria-hidden="true"></i><span>Sa bàn IoT: Đèn tắt</span></span>
-                      <span class="tab-pill" id="tab-sync-led"><i class="dot" aria-hidden="true"></i><span>LED Wall: Tổng quan</span></span>
-                    </div>
-                    <div class="tab-foot">
-                      <p class="sim-log" id="sim-log" aria-live="polite">Chọn một căn viền xanh để bắt đầu.</p>
-                      <button class="btn btn-ghost btn-sm" type="button" id="sim-reset">Đặt lại</button>
-                    </div>
-                  </div>
-                  <div class="tab-nav" aria-hidden="true">
-                    <span>Tổng quan</span><span class="act">Giỏ hàng</span><span>Sa bàn IoT</span><span>Khách hàng</span>
                   </div>
                   <div class="tab-homebar" aria-hidden="true"><span></span></div>
+                  <div class="ipad-glass-glare" aria-hidden="true"></div>
                 </div>
               </div>
             </div>
             <div class="outs">
               <div class="panel">
-                <div class="panel-h"><b><span class="pn">2</span>Sa bàn IoT</b><span class="note" id="model-lbl">Đèn
-                    tắt</span></div>
+                <div class="panel-h"><b><span class="pn">2</span>Sa bàn IoT</b><span class="note" id="model-lbl">Tắt</span></div>
                 <div class="model-stage" id="model-stage">
                   <img class="model-bg" src="media/giai-phap/GP-06_sa-ban-iot_16x10.jpg"
                     alt="Sa bàn vật lý Tòa A đồng bộ đèn LED theo tầng và căn" width="1600" height="1000" loading="lazy"
@@ -3162,8 +3042,7 @@
                 </div>
               </div>
               <div class="panel">
-                <div class="panel-h"><b><span class="pn">3</span>LED Wall</b><span class="note" id="led-state">Chờ đồng
-                    bộ</span></div>
+                <div class="panel-h"><b><span class="pn">3</span>LED Wall</b><span class="note" id="led-state">Tổng quan</span></div>
                 <div class="led" id="led">
                   <img class="led-room" src="media/giai-phap/GP-07_led-wall-showroom_16x9.jpg"
                     alt="Không gian thực tế Sales Gallery với màn hình LED Wall REXON" width="1600" height="900"
@@ -3225,14 +3104,11 @@
                 </div>
               </div>
               <div class="panel">
-                <div class="panel-h"><b><span class="pn">4</span>Giỏ hàng · CRM</b><span class="note">Đồng bộ mọi
-                    sàn</span></div>
-                <div class="cart-line" id="cart"><span>Chưa có căn được chọn</span></div>
+                <div class="panel-h"><b><span class="pn">4</span>Giỏ hàng · CRM</b></div>
+                <div class="cart-line" id="cart"><span>Chưa chọn căn</span></div>
               </div>
             </div>
           </div>
-          <p class="note" style="margin-top:14px">Số liệu và trạng thái căn là minh họa. Hệ thống thật chạy cục bộ tại
-            showroom, đồng bộ khi có mạng.</p>
         </div>
       </section>
 
@@ -4285,22 +4161,11 @@
         if (tabCHold) tabCHold.textContent = counts.hold;
         if (tabCSold) tabCSold.textContent = counts.sold;
         if (!sel) {
-          if (tabUCode) tabUCode.textContent = 'Chưa chọn căn';
+          if (tabUCode) tabUCode.textContent = 'Chọn căn';
           if (tabUSt) { tabUSt.hidden = true; tabUSt.textContent = ''; tabUSt.className = 'status'; }
-          if (tabUSub) tabUSub.textContent = 'Chạm một căn viền xanh phía trên để đồng bộ Sa bàn & LED Wall.';
           if (tabSpArea) tabSpArea.textContent = '—';
           if (tabSpView) tabSpView.textContent = '—';
           if (tabSpPrice) tabSpPrice.textContent = '—';
-          if (tabSyncIot) {
-            tabSyncIot.classList.remove('is-on');
-            const lbl = tabSyncIot.querySelector('span');
-            if (lbl) lbl.textContent = 'Sa bàn IoT: Đèn tắt';
-          }
-          if (tabSyncLed) {
-            tabSyncLed.classList.remove('is-on');
-            const lbl = tabSyncLed.querySelector('span');
-            if (lbl) lbl.textContent = 'LED Wall: Tổng quan';
-          }
           return;
         }
         const [f, c] = sel.split('-').map(Number);
@@ -4313,20 +4178,9 @@
           tabUSt.textContent = st === 'hold' ? 'Giữ chỗ' : 'Còn';
           tabUSt.className = 'status ' + (st === 'hold' ? 'st-hold' : 'st-free');
         }
-        if (tabUSub) tabUSub.textContent = 'Đang đồng bộ thời gian thực tới Sa bàn vật lý, LED Wall & CRM';
         if (tabSpArea) tabSpArea.textContent = areas[c - 1];
         if (tabSpView) tabSpView.textContent = v.charAt(0).toUpperCase() + v.slice(1);
         if (tabSpPrice) tabSpPrice.textContent = prices[c - 1];
-        if (tabSyncIot) {
-          tabSyncIot.classList.add('is-on');
-          const lbl = tabSyncIot.querySelector('span');
-          if (lbl) lbl.textContent = `Sa bàn IoT: LED ${id} ON`;
-        }
-        if (tabSyncLed) {
-          tabSyncLed.classList.add('is-on');
-          const lbl = tabSyncLed.querySelector('span');
-          if (lbl) lbl.textContent = `LED Wall: 3D ${id}`;
-        }
       }
       function syncLedApp() {
         const counts = { free: 0, hold: 0, sold: 0 };
@@ -4405,24 +4259,24 @@
         state = { ...init }; sel = null;
         if (modelStage) modelStage.classList.remove('active');
         led.classList.remove('on');
-        if (ledState) ledState.textContent = 'Chờ đồng bộ';
-        cart.innerHTML = '<span>Chưa có căn được chọn</span>';
-        log.textContent = 'Chọn một căn viền xanh để bắt đầu.';
-        mLbl.textContent = 'Đèn tắt';
+        if (ledState) ledState.textContent = 'Tổng quan';
+        cart.innerHTML = '<span>Chưa chọn căn</span>';
+        if (log) log.textContent = 'Chọn căn để bắt đầu.';
+        mLbl.textContent = 'Tắt';
         render();
       }
       unitsEl.addEventListener('click', e => {
         const b = e.target.closest('.u'); if (!b || b.disabled) return;
         const k = b.dataset.k, [f, c] = k.split('-').map(Number), id = code(f, c);
-        if (state[k] === 'hold' && sel !== k) { log.textContent = `Căn ${id} đang được sàn khác giữ chỗ.`; return; }
+        if (state[k] === 'hold' && sel !== k) { if (log) log.textContent = `Căn ${id} đang được sàn khác giữ chỗ.`; return; }
         sel = k; render();
         if (modelStage) modelStage.classList.add('active');
-        mLbl.textContent = `Tầng ${f} · Đèn căn ${id} sáng`;
+        mLbl.textContent = `Tầng ${f} · ${id}`;
         led.classList.add('on');
-        if (ledState) ledState.textContent = `Đang chiếu 3D · ${id} · ${views[(c - 1) % 4]}`;
+        if (ledState) ledState.textContent = `3D · ${id}`;
         cart.innerHTML = `<span><b>${id}</b> · Tòa A · Tầng ${f}</span><span class="status st-free">Còn</span>`;
-        log.textContent = `Đã chọn ${id}. Sa bàn và LED Wall phản hồi; đang giữ chỗ…`;
-        setTimeout(() => { if (sel !== k) return; state[k] = 'hold'; render(); cart.innerHTML = `<span><b>${id}</b> · Tòa A · Tầng ${f}</span><span class="status st-hold">Giữ chỗ</span>`; log.textContent = `Căn ${id} chuyển sang Giữ chỗ – mọi sàn cùng thấy.`; }, 900);
+        if (log) log.textContent = `Đã chọn ${id}.`;
+        setTimeout(() => { if (sel !== k) return; state[k] = 'hold'; render(); cart.innerHTML = `<span><b>${id}</b> · Tòa A · Tầng ${f}</span><span class="status st-hold">Giữ chỗ</span>`; if (log) log.textContent = `Căn ${id} giữ chỗ.`; }, 900);
       });
       if (simReset) simReset.addEventListener('click', reset);
       reset();
