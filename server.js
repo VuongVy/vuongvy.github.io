@@ -15,6 +15,8 @@ app.get('/solutions.html', (req, res) => res.redirect(301, '/#giai-phap'));
 app.get('/features.html', (req, res) => res.redirect(301, '/#tinh-nang'));
 app.get('/partners.html', (req, res) => res.redirect(301, '/#doi-tac'));
 app.get('/about.html', (req, res) => res.redirect(301, '/#ve-rexon'));
+app.get('/showcase', (req, res) => res.redirect(301, '/#showcase'));
+app.get('/video-demo', (req, res) => res.redirect(301, '/#showcase'));
 
 // Serve built app from dist/
 app.use((req, res, next) => {

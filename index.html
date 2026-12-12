@@ -2645,6 +2645,330 @@
       clip: rect(0 0 0 0);
       white-space: nowrap
     }
+
+    /* ===================== VIDEO SHOWCASE ===================== */
+    .sc-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 32px
+    }
+
+    .sc-filter {
+      appearance: none;
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid rgba(141, 180, 255, .18);
+      color: var(--soft);
+      font: 600 14px/1 inherit;
+      padding: 11px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background .2s, border-color .2s, color .2s, transform .15s
+    }
+
+    .sc-filter:hover {
+      border-color: rgba(77, 141, 255, .5);
+      color: var(--fg)
+    }
+
+    .sc-filter[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(77, 141, 255, .28)
+    }
+
+    .sc-filter .sc-cnt {
+      font-size: 12px;
+      opacity: .78;
+      background: rgba(0, 0, 0, .2);
+      padding: 2px 7px;
+      border-radius: 999px
+    }
+
+    .sc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px
+    }
+
+    @media (max-width: 1024px) {
+      .sc-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+      }
+    }
+
+    @media (max-width: 640px) {
+      .sc-grid {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .sc-card {
+      background: linear-gradient(180deg, rgba(18, 26, 42, .85), rgba(12, 18, 30, .92));
+      border: 1px solid rgba(141, 180, 255, .15);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+      text-align: left;
+      color: inherit;
+      padding: 0
+    }
+
+    .sc-card:hover,
+    .sc-card:focus-visible {
+      transform: translateY(-4px);
+      border-color: rgba(77, 141, 255, .52);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, .42), 0 0 0 1px rgba(77, 141, 255, .25);
+      outline: none
+    }
+
+    .sc-thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #080C12;
+      overflow: hidden
+    }
+
+    .sc-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .45s ease
+    }
+
+    .sc-card:hover .sc-thumb img {
+      transform: scale(1.04)
+    }
+
+    .sc-thumb::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(10, 14, 20, .35) 0%, rgba(10, 14, 20, .08) 45%, rgba(10, 14, 20, .65) 100%);
+      pointer-events: none
+    }
+
+    .sc-play {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: rgba(10, 14, 20, .72);
+      border: 1.5px solid rgba(255, 255, 255, .45);
+      backdrop-filter: blur(8px);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      z-index: 2;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease
+    }
+
+    .sc-card:hover .sc-play {
+      transform: translate(-50%, -50%) scale(1.1);
+      background: var(--accent);
+      border-color: var(--accent)
+    }
+
+    .sc-cat-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 2;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: #E2ECFF;
+      background: rgba(10, 14, 20, .74);
+      border: 1px solid rgba(141, 180, 255, .28);
+      backdrop-filter: blur(6px);
+      padding: 5px 10px;
+      border-radius: 999px
+    }
+
+    .sc-dur {
+      position: absolute;
+      bottom: 10px;
+      right: 12px;
+      z-index: 2;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      background: rgba(10, 14, 20, .82);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-variant-numeric: tabular-nums
+    }
+
+    .sc-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1
+    }
+
+    .sc-title {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.35;
+      font-weight: 700;
+      color: var(--fg)
+    }
+
+    .sc-desc {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--soft);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden
+    }
+
+    .sc-tags {
+      margin-top: auto;
+      padding-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px
+    }
+
+    .sc-tags .tag {
+      font-size: 11px;
+      padding: 3px 9px
+    }
+
+    /* Lightbox Modal */
+    .sc-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(6, 9, 14, .88);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px
+    }
+
+    .sc-modal[hidden] {
+      display: none
+    }
+
+    .sc-dialog {
+      width: min(1080px, 100%);
+      max-height: 94vh;
+      overflow-y: auto;
+      background: #0E1420;
+      border: 1px solid rgba(141, 180, 255, .24);
+      border-radius: 20px;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, .7);
+      display: flex;
+      flex-direction: column
+    }
+
+    .sc-mhead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 22px;
+      border-bottom: 1px solid rgba(141, 180, 255, .14)
+    }
+
+    .sc-mtitle-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0
+    }
+
+    .sc-mtitle {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--fg)
+    }
+
+    .sc-mactions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0
+    }
+
+    .sc-ibtn {
+      appearance: none;
+      background: rgba(255, 255, 255, .06);
+      border: 1px solid rgba(141, 180, 255, .22);
+      color: var(--fg);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font: 600 13px/1 inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background .18s, border-color .18s
+    }
+
+    .sc-ibtn:hover {
+      background: rgba(77, 141, 255, .18);
+      border-color: rgba(77, 141, 255, .5)
+    }
+
+    .sc-stage {
+      background: #05070B;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      position: relative
+    }
+
+    .sc-stage video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      background: #000
+    }
+
+    .sc-mfoot {
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-top: 1px solid rgba(141, 180, 255, .14)
+    }
+
+    .sc-mdesc {
+      margin: 0;
+      color: var(--soft);
+      font-size: 14px;
+      line-height: 1.55;
+      max-width: 64ch
+    }
+
+    .sc-mcta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px
+    }
   </style>
 </head>
 
@@ -2676,6 +3000,7 @@
           </div>
         </li>
         <li><a href="#tinh-nang" data-nav="tinh-nang">Tính năng</a></li>
+        <li><a href="#showcase" data-nav="showcase">Video Demo</a></li>
         <li><a href="#doi-tac" data-nav="doi-tac">Đối tác</a></li>
         <li><a href="#ve-rexon" data-nav="ve-rexon">Về REXON</a></li>
       </ul>
@@ -3643,6 +3968,35 @@
       </section>
     </div>
 
+    <!-- ===================== VIDEO DEMO (SHOWCASE) ===================== -->
+    <div class="page" data-page="showcase" hidden="">
+      <section class="wrap page-hero" style="padding-bottom:32px">
+        <div class="stack">
+          <span class="eyebrow" style="display:flex;gap:10px;align-items:center">Thư viện Video Demo <span
+              class="tag tag-accent">12 dự án &amp; giải pháp</span></span>
+          <h1 class="h1" style="font-size:clamp(34px,5vw,60px)">Xem REXON vận hành thật.</h1>
+          <p class="lead">Toàn bộ giải pháp do đội ngũ REXON phát triển thực tế: Sales App Unreal Engine 5, đồng bộ Sa
+            bàn IoT, bàn cảm ứng đa điểm, 360 CMS và Trợ lý ảo AI.</p>
+        </div>
+      </section>
+
+      <section class="wrap" style="padding-bottom:clamp(56px,8vw,96px)">
+        <div class="sc-filters" id="sc-filters" role="group" aria-label="Lọc danh mục video demo"></div>
+        <div class="sc-grid" id="sc-grid"></div>
+      </section>
+
+      <section class="wrap sec" style="padding-top:0">
+        <div class="cta-band card" style="flex-direction:row">
+          <div>
+            <h2 class="h2" style="font-size:clamp(22px,2.6vw,32px);max-width:26ch">Muốn xem demo chạy trực tiếp trên dữ
+              liệu dự án của bạn?</h2>
+            <p class="muted" style="margin-top:8px">Demo 30 phút trực tiếp tại showroom hoặc qua họp online.</p>
+          </div>
+          <a class="btn btn-primary" href="#demo">Đặt lịch demo</a>
+        </div>
+      </section>
+    </div>
+
     <!-- ===================== ĐỐI TÁC ===================== -->
     <div class="page" data-page="doi-tac" hidden="">
       <section class="wrap page-hero">
@@ -3900,8 +4254,8 @@
         <div class="foot-cols">
           <div><span class="foot-label">GIẢI PHÁP</span><a href="#giai-phap">Experience Gallery</a><a
               href="#dong-bo">IoT Interactive</a><a href="#web-360">Web 360</a></div>
-          <div><span class="foot-label">CÔNG TY</span><a href="#tinh-nang">Tính năng</a><a href="#doi-tac">Đối tác</a><a
-              href="#ve-rexon">Về REXON</a></div>
+          <div><span class="foot-label">CÔNG TY</span><a href="#tinh-nang">Tính năng</a><a href="#showcase">Video
+              Demo</a><a href="#doi-tac">Đối tác</a><a href="#ve-rexon">Về REXON</a></div>
           <div><span class="foot-label">LIÊN HỆ</span><span
               style="color:var(--soft)">rexondigitaltwin.tech@gmail.com</span><span style="color:var(--soft)">0934 697
               600</span><span style="color:var(--soft)">TP. Hồ Chí Minh</span></div>
@@ -3911,14 +4265,42 @@
     </div>
   </footer>
 
+  <!-- Video Showcase Lightbox Modal -->
+  <div class="sc-modal" id="sc-modal" hidden="" role="dialog" aria-modal="true" aria-labelledby="sc-mtitle">
+    <div class="sc-dialog">
+      <div class="sc-mhead">
+        <div class="sc-mtitle-wrap">
+          <span class="eyebrow" id="sc-mcat" style="margin:0;font-size:11px"></span>
+          <h3 class="sc-mtitle" id="sc-mtitle"></h3>
+        </div>
+        <div class="sc-mactions">
+          <button type="button" class="sc-ibtn" id="sc-prev" aria-label="Video trước">‹ Trước</button>
+          <button type="button" class="sc-ibtn" id="sc-next" aria-label="Video tiếp theo">Tiếp ›</button>
+          <button type="button" class="sc-ibtn" id="sc-copy">Sao chép link</button>
+          <button type="button" class="sc-ibtn" id="sc-close" aria-label="Đóng">✕</button>
+        </div>
+      </div>
+      <div class="sc-stage">
+        <video id="sc-player" data-no-automanage="" controls="" playsinline="" preload="metadata"></video>
+      </div>
+      <div class="sc-mfoot">
+        <p class="sc-mdesc" id="sc-mdesc"></p>
+        <div class="sc-mcta">
+          <a class="btn btn-ghost btn-sm" id="sc-extra-link" href="/anatomy.html" hidden="">Mở bản trải nghiệm</a>
+          <button type="button" class="btn btn-primary btn-sm" id="sc-req-demo">Yêu cầu demo giải pháp này</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
-      const PAGES = ['trang-chu', 'giai-phap', 'tinh-nang', 'web-360', 'doi-tac', 've-rexon'];
+      const PAGES = ['trang-chu', 'giai-phap', 'tinh-nang', 'web-360', 'showcase', 'doi-tac', 've-rexon'];
       const pages = [...document.querySelectorAll('[data-page]')];
       const ddBtn = document.getElementById('dd-btn'), dd = document.getElementById('dd-menu');
       const drawer = document.getElementById('drawer'), burger = document.getElementById('burger');
 
-      const allVideos = [...document.querySelectorAll('video')];
+      const allVideos = [...document.querySelectorAll('video:not([data-no-automanage])')];
 
       function isDataSaver() {
         const c = navigator.connection;
@@ -4078,8 +4460,17 @@
       window.addEventListener('resize', syncVideos);
       document.addEventListener('visibilitychange', syncVideos);
       function route() {
-        const h = decodeURIComponent(location.hash.slice(1));
-        if (!h || PAGES.includes(h)) { show(h || 'trang-chu'); return; }
+        const raw = decodeURIComponent(location.hash.slice(1));
+        const [h, q] = raw.split('?');
+        if (!h || PAGES.includes(h)) {
+          show(h || 'trang-chu');
+          if (h === 'showcase' && q && typeof window.__openShowcaseById === 'function') {
+            const params = new URLSearchParams(q);
+            const vid = params.get('v');
+            if (vid) window.__openShowcaseById(vid);
+          }
+          return;
+        }
         const el = document.getElementById(h);
         const pg = el && el.closest('[data-page]');
         if (pg) show(pg.dataset.page, el); else show('trang-chu');
@@ -4101,6 +4492,7 @@
       const groups = [
         { label: 'Giải pháp', items: [['3D', 'REXON Experience Gallery', 'Sales Gallery 3D động tương tác.', '#giai-phap', 'Chủ lực'], ['IoT', 'IoT Interactive', 'Kết nối sa bàn, đèn, thiết bị với 3D.', '#dong-bo'], ['360', 'Web 360', 'Bổ trợ: tham quan 360° trên trình duyệt.', '#web-360'], ['SC', 'Smart Building · Campus · City', 'Cùng lõi Digital Twin.', '#dinh-huong', 'Định hướng']] },
         { label: 'Tính năng', items: [['01', 'Không gian', 'Tầm nhìn, ánh sáng, nội thất, quy hoạch.', '#f-khong-gian'], ['02', 'Tương tác', 'Sa bàn, LED Wall, kịch bản trình diễn.', '#f-tuong-tac'], ['03', 'Dữ liệu', 'Giỏ hàng, CRM, báo cáo heatmap.', '#f-du-lieu']] },
+        { label: 'Video Demo', items: [['VD', 'Thư viện Video Demo', '12 video thực tế: Sales App 3D, Sa bàn IoT, 360 CMS, AI.', '#showcase', 'Mới']] },
         { label: 'Đối tác', items: [['ĐT', 'Ba nhóm đối tác', 'Công nghệ, kinh doanh, sáng tạo.', '#doi-tac'], ['+', 'Trở thành đối tác', 'Đăng ký hợp tác.', '#hop-tac']] },
         { label: 'Về REXON', items: [['R', 'Câu chuyện & tầm nhìn', 'Vì sao REXON ra đời.', '#ve-rexon'], ['ĐN', 'Đội ngũ', 'Những người xây REXON.', '#doi-ngu'], ['LH', 'Liên hệ', 'Email, hotline, địa chỉ.', '#lien-he']] }
       ];
@@ -4395,6 +4787,301 @@
           }
         });
       });
+
+      // ===================== VIDEO SHOWCASE GALLERY =====================
+      (function initShowcase() {
+        const CDN = 'https://cdn.rexon-tech.com/showcase';
+        const CATS = [
+          { id: 'all', label: 'Tất cả' },
+          { id: 'sales-app', label: 'Sales App & 3D' },
+          { id: 'iot-touch', label: 'Sa bàn IoT & Cảm ứng' },
+          { id: 'ai-cms', label: 'AI · 360 CMS · Chuyên ngành' }
+        ];
+        const VIDEOS = [
+          {
+            id: 'sales-app-khu-do-thi',
+            cat: 'sales-app',
+            catLabel: 'Sales App & 3D',
+            title: 'Sales App Khu Đô Thị 3D (Unreal Engine 5)',
+            dur: '0:49',
+            file: 'showcase-01-sales-app-khu-do-thi',
+            desc: 'Toàn cảnh quy hoạch đại đô thị 3D thời gian thực, mô phỏng ánh sáng theo giờ, tham quan lái xe & đi bộ và bộ lọc phân khu trực quan.',
+            tags: ['Unreal Engine 5', 'Masterplan 3D', 'Walkthrough'],
+            demoSol: 'REXON Experience Gallery'
+          },
+          {
+            id: 'sales-app-biet-thu-bien',
+            cat: 'sales-app',
+            catLabel: 'Sales App & 3D',
+            title: 'Sales App Biệt Thự & Bộ Lọc Mặt Bằng 3D',
+            dur: '0:29',
+            file: 'showcase-02-sales-app-biet-thu-bien',
+            desc: 'Lọc trực tiếp mẫu nhà, diện tích sàn, số tầng và phòng ngủ ngay trên sa bàn số, kết hợp chế độ dạo bộ nhân vật 3D giữa cảnh quan.',
+            tags: ['Bộ lọc 3D', 'Biệt thự nghỉ dưỡng', 'Avatar Tour'],
+            demoSol: 'REXON Experience Gallery'
+          },
+          {
+            id: 'sales-app-cao-tang-360',
+            cat: 'sales-app',
+            catLabel: 'Sales App & 3D',
+            title: 'Sales App Cao Tầng & Nhà Mẫu 360° Siêu Thực',
+            dur: '0:51',
+            file: 'showcase-03-sales-app-cao-tang-360',
+            desc: 'Chuyển mượt giữa căn hộ mẫu nội thất 360°, vườn tiện ích 3D, hồ bơi tràn bờ và không gian ánh sáng ngày – đêm sống động.',
+            tags: ['Nhà mẫu 360°', 'Căn hộ cao tầng', 'Day/Night'],
+            demoSol: 'REXON Experience Gallery'
+          },
+          {
+            id: 'iot-sa-ban-digital-twin',
+            cat: 'iot-touch',
+            catLabel: 'Sa bàn IoT & Cảm ứng',
+            title: 'Đồng Bộ Thực Tế: Web App ↔ Sa Bàn Vật Lý ↔ 3D',
+            dur: '0:28',
+            file: 'showcase-05-iot-sa-ban-digital-twin',
+            desc: 'Quay trực tiếp thao tác điều khiển trên Web kích hoạt tức thì đèn LED trên sa bàn vật lý và màn hình giả lập Digital Twin với độ trễ dưới 50ms.',
+            tags: ['IoT Digital Twin', 'LAN Showroom', '< 50ms'],
+            demoSol: 'IoT Interactive (sa bàn)'
+          },
+          {
+            id: 'cms-360-khoanh-vung',
+            cat: 'ai-cms',
+            catLabel: 'AI · 360 CMS · Chuyên ngành',
+            title: 'REXON 360 CMS — Khoanh Vùng Mặt Bằng Tương Tác',
+            dur: '0:36',
+            file: 'showcase-04-cms-360-khoanh-vung',
+            desc: 'Hệ thống quản trị Web 360 cho phép đội vận hành tự vẽ vùng khoanh tầng/phân khu, chỉnh màu hiển thị và gán mặt bằng không cần code.',
+            tags: ['Web 360 CMS', 'Zone Editor', 'No-Code'],
+            demoSol: 'Web 360'
+          },
+          {
+            id: 'dong-bo-gio-hang-sheets',
+            cat: 'sales-app',
+            catLabel: 'Sales App & 3D',
+            title: 'Đồng Bộ Giỏ Hàng Real-Time: Google Sheets → UE5',
+            dur: '0:54',
+            file: 'showcase-06-dong-bo-gio-hang-sheets',
+            desc: 'Cập nhật giá bán, diện tích và trạng thái căn trên bảng tính trực tuyến — ứng dụng 3D Unreal Engine tự động đồng bộ màu sắc và thông số ngay lập tức.',
+            tags: ['Google Sheets API', 'Giỏ hàng 3D', 'Real-Time Sync'],
+            demoSol: 'REXON Experience Gallery'
+          },
+          {
+            id: 'tuong-tac-noi-that-ue5',
+            cat: 'sales-app',
+            catLabel: 'Sales App & 3D',
+            title: 'Trải Nghiệm Nội Thất Tương Tác Thời Gian Thực UE5',
+            dur: '0:55',
+            file: 'showcase-07-tuong-tac-noi-that-ue5',
+            desc: 'Di chuyển tự do trong căn hộ mẫu 3D siêu thực với ánh sáng tự nhiên, vật liệu phản chiếu chuẩn xác và tương tác trực tiếp ngay tại showroom.',
+            tags: ['Interior UE5', 'Photorealistic', 'Walkthrough'],
+            demoSol: 'REXON Experience Gallery'
+          },
+          {
+            id: 'mach-iot-sa-ban-esp',
+            cat: 'iot-touch',
+            catLabel: 'Sa bàn IoT & Cảm ứng',
+            title: 'Tự Chủ Phần Cứng Mạch Điều Khiển Sa Bàn (ESP + MOSFET)',
+            dur: '0:34',
+            file: 'showcase-08-mach-iot-sa-ban-esp',
+            desc: 'Bo mạch điều khiển LED sa bàn do đội kỹ sư REXON tự thiết kế và lập trình, điều khiển từng căn/từng tầng từ điện thoại và tablet ổn định cao.',
+            tags: ['ESP32 / MOSFET', 'Hardware R&D', 'Sa bàn LED'],
+            demoSol: 'IoT Interactive (sa bàn)'
+          },
+          {
+            id: 'ban-cam-ung-touch-object',
+            cat: 'iot-touch',
+            catLabel: 'Sa bàn IoT & Cảm ứng',
+            title: 'Bàn Cảm Ứng Điện Dung & Nhận Diện Mô Hình (TouchObject)',
+            dur: '0:33',
+            file: 'showcase-09-ban-cam-ung-touch-object',
+            desc: 'Đặt đĩa/mô hình vật lý lên mặt bàn cảm ứng Zytronic để nhận diện ID, góc xoay 360° và điều khiển trực tiếp góc nhìn dự án 3D.',
+            tags: ['Zytronic Touch', 'Object Recognition', 'Showroom Table'],
+            demoSol: 'IoT Interactive (sa bàn)'
+          },
+          {
+            id: 'tuong-tac-khong-cham',
+            cat: 'iot-touch',
+            catLabel: 'Sa bàn IoT & Cảm ứng',
+            title: 'Tương Tác Không Chạm 3D Pointcloud (Touchless)',
+            dur: '0:48',
+            file: 'showcase-10-tuong-tac-khong-cham',
+            desc: 'Nhận diện cử chỉ bàn tay trong không gian 3D bằng cảm biến chiều sâu, biến bất kỳ bề mặt hoặc màn hình lớn nào thành điểm chạm không cần tiếp xúc.',
+            tags: ['Depth Sensor', 'Touchless UI', 'Event Tech'],
+            demoSol: 'IoT Interactive (sa bàn)'
+          },
+          {
+            id: 'ai-agent-unreal-engine',
+            cat: 'ai-cms',
+            catLabel: 'AI · 360 CMS · Chuyên ngành',
+            title: 'Trợ Lý Ảo AI MetaHuman Tương Tác Trong Unreal Engine',
+            dur: '0:50',
+            file: 'showcase-11-ai-agent-unreal-engine',
+            desc: 'Nhân vật 3D MetaHuman tích hợp AI đối thoại trực tiếp bằng giọng nói và văn bản, ứng dụng làm lễ tân số và chuyên viên tư vấn dự án 24/7.',
+            tags: ['AI Agent', 'MetaHuman', 'Voice Interactive'],
+            demoSol: 'REXON Experience Gallery'
+          },
+          {
+            id: 'human-anatomy-3d',
+            cat: 'ai-cms',
+            catLabel: 'AI · 360 CMS · Chuyên ngành',
+            title: 'REXON Human Anatomy 3D — Mô Phỏng Giải Phẫu Y Khoa',
+            dur: '0:55',
+            file: 'showcase-12-human-anatomy-3d',
+            desc: 'Ứng dụng mô phỏng giải phẫu cơ thể người 3D theo từng lớp (da, cơ, xương, nội tạng) với chú thích trực quan phục vụ đào tạo và trưng bày khoa học.',
+            tags: ['3D Simulation', 'EdTech / MedTech', 'Interactive'],
+            demoSol: 'Chưa rõ, cần tư vấn',
+            extraLink: { href: '/anatomy.html', label: 'Mở trang Anatomy 3D' }
+          }
+        ];
+
+        const filtersEl = document.getElementById('sc-filters');
+        const gridEl = document.getElementById('sc-grid');
+        const modal = document.getElementById('sc-modal');
+        const player = document.getElementById('sc-player');
+        const mCat = document.getElementById('sc-mcat');
+        const mTitle = document.getElementById('sc-mtitle');
+        const mDesc = document.getElementById('sc-mdesc');
+        const btnPrev = document.getElementById('sc-prev');
+        const btnNext = document.getElementById('sc-next');
+        const btnCopy = document.getElementById('sc-copy');
+        const btnClose = document.getElementById('sc-close');
+        const btnReq = document.getElementById('sc-req-demo');
+        const extraLink = document.getElementById('sc-extra-link');
+        if (!filtersEl || !gridEl || !modal || !player) return;
+
+        let activeCat = 'all';
+        let currentIdx = -1;
+
+        function filteredList() {
+          return activeCat === 'all' ? VIDEOS : VIDEOS.filter(v => v.cat === activeCat);
+        }
+
+        function renderFilters() {
+          filtersEl.innerHTML = CATS.map(c => {
+            const cnt = c.id === 'all' ? VIDEOS.length : VIDEOS.filter(v => v.cat === c.id).length;
+            return `<button type="button" class="sc-filter" data-cat="${c.id}" aria-pressed="${activeCat === c.id}">${c.label}<span class="sc-cnt">${cnt}</span></button>`;
+          }).join('');
+        }
+
+        function renderGrid() {
+          const list = filteredList();
+          gridEl.innerHTML = list.map(v => `
+            <button type="button" class="sc-card" data-vid="${v.id}" aria-label="Xem video: ${v.title}">
+              <div class="sc-thumb">
+                <img src="${CDN}/${v.file}.jpg" alt="${v.title}" loading="lazy" decoding="async">
+                <span class="sc-cat-badge">${v.catLabel}</span>
+                <span class="sc-play" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                </span>
+                <span class="sc-dur">${v.dur}</span>
+              </div>
+              <div class="sc-body">
+                <h3 class="sc-title">${v.title}</h3>
+                <p class="sc-desc">${v.desc}</p>
+                <div class="sc-tags">${v.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+              </div>
+            </button>
+          `).join('');
+        }
+
+        function openVideo(id) {
+          const idx = VIDEOS.findIndex(v => v.id === id);
+          if (idx < 0) return;
+          currentIdx = idx;
+          const v = VIDEOS[idx];
+          mCat.textContent = v.catLabel;
+          mTitle.textContent = v.title;
+          mDesc.textContent = v.desc;
+          btnCopy.textContent = 'Sao chép link';
+          if (v.extraLink && extraLink) {
+            extraLink.href = v.extraLink.href;
+            extraLink.textContent = v.extraLink.label;
+            extraLink.hidden = false;
+          } else if (extraLink) {
+            extraLink.hidden = true;
+          }
+          player.poster = `${CDN}/${v.file}.jpg`;
+          player.src = `${CDN}/${v.file}.mp4`;
+          modal.hidden = false;
+          document.body.style.overflow = 'hidden';
+          const p = player.play();
+          if (p && p.catch) p.catch(() => { });
+          if (history.replaceState) {
+            history.replaceState(null, '', `#showcase?v=${encodeURIComponent(v.id)}`);
+          }
+        }
+
+        function closeModal() {
+          if (modal.hidden) return;
+          player.pause();
+          player.removeAttribute('src');
+          player.load();
+          modal.hidden = true;
+          document.body.style.overflow = '';
+          if (history.replaceState && location.hash.startsWith('#showcase?')) {
+            history.replaceState(null, '', '#showcase');
+          }
+        }
+
+        filtersEl.addEventListener('click', e => {
+          const b = e.target.closest('.sc-filter');
+          if (!b) return;
+          activeCat = b.dataset.cat;
+          renderFilters();
+          renderGrid();
+        });
+
+        gridEl.addEventListener('click', e => {
+          const card = e.target.closest('.sc-card');
+          if (card) openVideo(card.dataset.vid);
+        });
+
+        btnClose.addEventListener('click', closeModal);
+        modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+        document.addEventListener('keydown', e => {
+          if (modal.hidden) return;
+          if (e.key === 'Escape') closeModal();
+          if (e.key === 'ArrowRight') btnNext.click();
+          if (e.key === 'ArrowLeft') btnPrev.click();
+        });
+
+        btnPrev.addEventListener('click', () => {
+          if (currentIdx < 0) return;
+          openVideo(VIDEOS[(currentIdx - 1 + VIDEOS.length) % VIDEOS.length].id);
+        });
+        btnNext.addEventListener('click', () => {
+          if (currentIdx < 0) return;
+          openVideo(VIDEOS[(currentIdx + 1) % VIDEOS.length].id);
+        });
+
+        btnCopy.addEventListener('click', () => {
+          if (currentIdx < 0) return;
+          const url = `${location.origin}/#showcase?v=${encodeURIComponent(VIDEOS[currentIdx].id)}`;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(() => {
+              btnCopy.textContent = 'Đã sao chép ✓';
+              setTimeout(() => { btnCopy.textContent = 'Sao chép link'; }, 2000);
+            }).catch(() => { });
+          }
+        });
+
+        btnReq.addEventListener('click', () => {
+          const v = currentIdx >= 0 ? VIDEOS[currentIdx] : null;
+          closeModal();
+          location.hash = '#demo';
+          if (v) {
+            setTimeout(() => {
+              const solSel = document.getElementById('d-sol');
+              if (solSel && v.demoSol) solSel.value = v.demoSol;
+              const compInp = document.getElementById('d-company');
+              if (compInp && !compInp.value) compInp.focus();
+            }, 150);
+          }
+        });
+
+        window.__openShowcaseById = openVideo;
+        renderFilters();
+        renderGrid();
+      })();
 
       route();
     })();
