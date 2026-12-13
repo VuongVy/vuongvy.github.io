@@ -2770,31 +2770,16 @@
       display: grid;
       place-items: center;
       color: #fff;
+      opacity: .88;
       z-index: 2;
-      transition: transform .2s ease, background .2s ease, border-color .2s ease
+      transition: transform .2s ease, background .2s ease, border-color .2s ease, opacity .2s ease
     }
 
     .sc-card:hover .sc-play {
       transform: translate(-50%, -50%) scale(1.1);
       background: var(--accent);
-      border-color: var(--accent)
-    }
-
-    .sc-cat-badge {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      z-index: 2;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .04em;
-      text-transform: uppercase;
-      color: #E2ECFF;
-      background: rgba(10, 14, 20, .74);
-      border: 1px solid rgba(141, 180, 255, .28);
-      backdrop-filter: blur(6px);
-      padding: 5px 10px;
-      border-radius: 999px
+      border-color: var(--accent);
+      opacity: 1
     }
 
     .sc-dur {
@@ -2812,43 +2797,18 @@
     }
 
     .sc-body {
-      padding: 18px 20px 20px;
+      padding: 14px 16px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
       flex: 1
     }
 
     .sc-title {
       margin: 0;
-      font-size: 17px;
+      font-size: 15px;
       line-height: 1.35;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--fg)
-    }
-
-    .sc-desc {
-      margin: 0;
-      font-size: 14px;
-      line-height: 1.55;
-      color: var(--soft);
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden
-    }
-
-    .sc-tags {
-      margin-top: auto;
-      padding-top: 6px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px
-    }
-
-    .sc-tags .tag {
-      font-size: 11px;
-      padding: 3px 9px
     }
 
     /* Lightbox Modal */
@@ -3970,13 +3930,10 @@
 
     <!-- ===================== VIDEO DEMO (SHOWCASE) ===================== -->
     <div class="page" data-page="showcase" hidden="">
-      <section class="wrap page-hero" style="padding-bottom:32px">
+      <section class="wrap page-hero" style="padding-bottom:24px">
         <div class="stack">
-          <span class="eyebrow" style="display:flex;gap:10px;align-items:center">Thư viện Video Demo <span
-              class="tag tag-accent">12 dự án &amp; giải pháp</span></span>
-          <h1 class="h1" style="font-size:clamp(34px,5vw,60px)">Xem REXON vận hành thật.</h1>
-          <p class="lead">Toàn bộ giải pháp do đội ngũ REXON phát triển thực tế: Sales App Unreal Engine 5, đồng bộ Sa
-            bàn IoT, bàn cảm ứng đa điểm, 360 CMS và Trợ lý ảo AI.</p>
+          <span class="eyebrow">Video Demo</span>
+          <h1 class="h1" style="font-size:clamp(32px,4.6vw,52px)">Xem REXON vận hành thật.</h1>
         </div>
       </section>
 
@@ -3987,11 +3944,7 @@
 
       <section class="wrap sec" style="padding-top:0">
         <div class="cta-band card" style="flex-direction:row">
-          <div>
-            <h2 class="h2" style="font-size:clamp(22px,2.6vw,32px);max-width:26ch">Muốn xem demo chạy trực tiếp trên dữ
-              liệu dự án của bạn?</h2>
-            <p class="muted" style="margin-top:8px">Demo 30 phút trực tiếp tại showroom hoặc qua họp online.</p>
-          </div>
+          <h2 class="h2" style="font-size:clamp(22px,2.5vw,30px)">Xem demo trên dự án của bạn?</h2>
           <a class="btn btn-primary" href="#demo">Đặt lịch demo</a>
         </div>
       </section>
@@ -4287,7 +4240,7 @@
         <p class="sc-mdesc" id="sc-mdesc"></p>
         <div class="sc-mcta">
           <a class="btn btn-ghost btn-sm" id="sc-extra-link" href="/anatomy.html" hidden="">Mở bản trải nghiệm</a>
-          <button type="button" class="btn btn-primary btn-sm" id="sc-req-demo">Yêu cầu demo giải pháp này</button>
+          <button type="button" class="btn btn-primary btn-sm" id="sc-req-demo">Đặt lịch demo</button>
         </div>
       </div>
     </div>
@@ -4492,7 +4445,7 @@
       const groups = [
         { label: 'Giải pháp', items: [['3D', 'REXON Experience Gallery', 'Sales Gallery 3D động tương tác.', '#giai-phap', 'Chủ lực'], ['IoT', 'IoT Interactive', 'Kết nối sa bàn, đèn, thiết bị với 3D.', '#dong-bo'], ['360', 'Web 360', 'Bổ trợ: tham quan 360° trên trình duyệt.', '#web-360'], ['SC', 'Smart Building · Campus · City', 'Cùng lõi Digital Twin.', '#dinh-huong', 'Định hướng']] },
         { label: 'Tính năng', items: [['01', 'Không gian', 'Tầm nhìn, ánh sáng, nội thất, quy hoạch.', '#f-khong-gian'], ['02', 'Tương tác', 'Sa bàn, LED Wall, kịch bản trình diễn.', '#f-tuong-tac'], ['03', 'Dữ liệu', 'Giỏ hàng, CRM, báo cáo heatmap.', '#f-du-lieu']] },
-        { label: 'Video Demo', items: [['VD', 'Thư viện Video Demo', '12 video thực tế: Sales App 3D, Sa bàn IoT, 360 CMS, AI.', '#showcase', 'Mới']] },
+        { label: 'Video Demo', items: [['VD', 'Video Demo', '12 video sản phẩm thực tế.', '#showcase']] },
         { label: 'Đối tác', items: [['ĐT', 'Ba nhóm đối tác', 'Công nghệ, kinh doanh, sáng tạo.', '#doi-tac'], ['+', 'Trở thành đối tác', 'Đăng ký hợp tác.', '#hop-tac']] },
         { label: 'Về REXON', items: [['R', 'Câu chuyện & tầm nhìn', 'Vì sao REXON ra đời.', '#ve-rexon'], ['ĐN', 'Đội ngũ', 'Những người xây REXON.', '#doi-ngu'], ['LH', 'Liên hệ', 'Email, hotline, địa chỉ.', '#lien-he']] }
       ];
@@ -4793,141 +4746,129 @@
         const CDN = 'https://cdn.rexon-tech.com/showcase';
         const CATS = [
           { id: 'all', label: 'Tất cả' },
-          { id: 'sales-app', label: 'Sales App & 3D' },
-          { id: 'iot-touch', label: 'Sa bàn IoT & Cảm ứng' },
-          { id: 'ai-cms', label: 'AI · 360 CMS · Chuyên ngành' }
+          { id: 'sales-app', label: 'Sa bàn số 3D' },
+          { id: 'iot-touch', label: 'Tương tác showroom' },
+          { id: 'ai-cms', label: 'AI & Nền tảng số' }
         ];
         const VIDEOS = [
           {
             id: 'sales-app-khu-do-thi',
             cat: 'sales-app',
-            catLabel: 'Sales App & 3D',
-            title: 'Sales App Khu Đô Thị 3D (Unreal Engine 5)',
+            catLabel: 'Sa bàn số 3D',
+            title: 'Sa bàn số đại đô thị',
             dur: '0:49',
             file: 'showcase-01-sales-app-khu-do-thi',
-            desc: 'Toàn cảnh quy hoạch đại đô thị 3D thời gian thực, mô phỏng ánh sáng theo giờ, tham quan lái xe & đi bộ và bộ lọc phân khu trực quan.',
-            tags: ['Unreal Engine 5', 'Masterplan 3D', 'Walkthrough'],
+            desc: 'Toàn cảnh quy hoạch 3D, ánh sáng theo giờ và tham quan trực quan.',
             demoSol: 'REXON Experience Gallery'
           },
           {
             id: 'sales-app-biet-thu-bien',
             cat: 'sales-app',
-            catLabel: 'Sales App & 3D',
-            title: 'Sales App Biệt Thự & Bộ Lọc Mặt Bằng 3D',
+            catLabel: 'Sa bàn số 3D',
+            title: 'Bộ lọc biệt thự & dạo bộ 3D',
             dur: '0:29',
             file: 'showcase-02-sales-app-biet-thu-bien',
-            desc: 'Lọc trực tiếp mẫu nhà, diện tích sàn, số tầng và phòng ngủ ngay trên sa bàn số, kết hợp chế độ dạo bộ nhân vật 3D giữa cảnh quan.',
-            tags: ['Bộ lọc 3D', 'Biệt thự nghỉ dưỡng', 'Avatar Tour'],
+            desc: 'Lọc sản phẩm theo mẫu nhà, diện tích, số tầng và trải nghiệm không gian thật.',
             demoSol: 'REXON Experience Gallery'
           },
           {
             id: 'sales-app-cao-tang-360',
             cat: 'sales-app',
-            catLabel: 'Sales App & 3D',
-            title: 'Sales App Cao Tầng & Nhà Mẫu 360° Siêu Thực',
+            catLabel: 'Sa bàn số 3D',
+            title: 'Căn hộ cao tầng & nhà mẫu 360°',
             dur: '0:51',
             file: 'showcase-03-sales-app-cao-tang-360',
-            desc: 'Chuyển mượt giữa căn hộ mẫu nội thất 360°, vườn tiện ích 3D, hồ bơi tràn bờ và không gian ánh sáng ngày – đêm sống động.',
-            tags: ['Nhà mẫu 360°', 'Căn hộ cao tầng', 'Day/Night'],
+            desc: 'Chuyển mượt giữa tổng thể tòa nhà, tiện ích và không gian căn hộ mẫu.',
             demoSol: 'REXON Experience Gallery'
           },
           {
             id: 'iot-sa-ban-digital-twin',
             cat: 'iot-touch',
-            catLabel: 'Sa bàn IoT & Cảm ứng',
-            title: 'Đồng Bộ Thực Tế: Web App ↔ Sa Bàn Vật Lý ↔ 3D',
+            catLabel: 'Tương tác showroom',
+            title: 'Đồng bộ sa bàn thật & màn hình 3D',
             dur: '0:28',
             file: 'showcase-05-iot-sa-ban-digital-twin',
-            desc: 'Quay trực tiếp thao tác điều khiển trên Web kích hoạt tức thì đèn LED trên sa bàn vật lý và màn hình giả lập Digital Twin với độ trễ dưới 50ms.',
-            tags: ['IoT Digital Twin', 'LAN Showroom', '< 50ms'],
+            desc: 'Một chạm điều khiển sáng đèn sa bàn vật lý và đồng bộ màn hình tức thì.',
             demoSol: 'IoT Interactive (sa bàn)'
           },
           {
             id: 'cms-360-khoanh-vung',
             cat: 'ai-cms',
-            catLabel: 'AI · 360 CMS · Chuyên ngành',
-            title: 'REXON 360 CMS — Khoanh Vùng Mặt Bằng Tương Tác',
+            catLabel: 'AI & Nền tảng số',
+            title: 'Quản trị mặt bằng & phân khu 360°',
             dur: '0:36',
             file: 'showcase-04-cms-360-khoanh-vung',
-            desc: 'Hệ thống quản trị Web 360 cho phép đội vận hành tự vẽ vùng khoanh tầng/phân khu, chỉnh màu hiển thị và gán mặt bằng không cần code.',
-            tags: ['Web 360 CMS', 'Zone Editor', 'No-Code'],
+            desc: 'Tự khoanh vùng tầng, phân khu và cập nhật hiển thị trực tiếp trên hệ thống.',
             demoSol: 'Web 360'
           },
           {
             id: 'dong-bo-gio-hang-sheets',
             cat: 'sales-app',
-            catLabel: 'Sales App & 3D',
-            title: 'Đồng Bộ Giỏ Hàng Real-Time: Google Sheets → UE5',
+            catLabel: 'Sa bàn số 3D',
+            title: 'Cập nhật giỏ hàng thời gian thực',
             dur: '0:54',
             file: 'showcase-06-dong-bo-gio-hang-sheets',
-            desc: 'Cập nhật giá bán, diện tích và trạng thái căn trên bảng tính trực tuyến — ứng dụng 3D Unreal Engine tự động đồng bộ màu sắc và thông số ngay lập tức.',
-            tags: ['Google Sheets API', 'Giỏ hàng 3D', 'Real-Time Sync'],
+            desc: 'Thay đổi giá và trạng thái căn hộ đồng bộ ngay lên sa bàn số 3D.',
             demoSol: 'REXON Experience Gallery'
           },
           {
             id: 'tuong-tac-noi-that-ue5',
             cat: 'sales-app',
-            catLabel: 'Sales App & 3D',
-            title: 'Trải Nghiệm Nội Thất Tương Tác Thời Gian Thực UE5',
+            catLabel: 'Sa bàn số 3D',
+            title: 'Tham quan nội thất tương tác',
             dur: '0:55',
             file: 'showcase-07-tuong-tac-noi-that-ue5',
-            desc: 'Di chuyển tự do trong căn hộ mẫu 3D siêu thực với ánh sáng tự nhiên, vật liệu phản chiếu chuẩn xác và tương tác trực tiếp ngay tại showroom.',
-            tags: ['Interior UE5', 'Photorealistic', 'Walkthrough'],
+            desc: 'Tự do di chuyển và cảm nhận ánh sáng, vật liệu bên trong căn hộ mẫu.',
             demoSol: 'REXON Experience Gallery'
           },
           {
             id: 'mach-iot-sa-ban-esp',
             cat: 'iot-touch',
-            catLabel: 'Sa bàn IoT & Cảm ứng',
-            title: 'Tự Chủ Phần Cứng Mạch Điều Khiển Sa Bàn (ESP + MOSFET)',
+            catLabel: 'Tương tác showroom',
+            title: 'Điều khiển ánh sáng sa bàn vật lý',
             dur: '0:34',
             file: 'showcase-08-mach-iot-sa-ban-esp',
-            desc: 'Bo mạch điều khiển LED sa bàn do đội kỹ sư REXON tự thiết kế và lập trình, điều khiển từng căn/từng tầng từ điện thoại và tablet ổn định cao.',
-            tags: ['ESP32 / MOSFET', 'Hardware R&D', 'Sa bàn LED'],
+            desc: 'Bật tắt đèn từng tầng, từng căn trực tiếp từ thiết bị tư vấn bán hàng.',
             demoSol: 'IoT Interactive (sa bàn)'
           },
           {
             id: 'ban-cam-ung-touch-object',
             cat: 'iot-touch',
-            catLabel: 'Sa bàn IoT & Cảm ứng',
-            title: 'Bàn Cảm Ứng Điện Dung & Nhận Diện Mô Hình (TouchObject)',
+            catLabel: 'Tương tác showroom',
+            title: 'Bàn cảm ứng nhận diện mô hình',
             dur: '0:33',
             file: 'showcase-09-ban-cam-ung-touch-object',
-            desc: 'Đặt đĩa/mô hình vật lý lên mặt bàn cảm ứng Zytronic để nhận diện ID, góc xoay 360° và điều khiển trực tiếp góc nhìn dự án 3D.',
-            tags: ['Zytronic Touch', 'Object Recognition', 'Showroom Table'],
+            desc: 'Đặt mô hình vật lý lên bàn cảm ứng để xoay góc nhìn và xem thông tin dự án.',
             demoSol: 'IoT Interactive (sa bàn)'
           },
           {
             id: 'tuong-tac-khong-cham',
             cat: 'iot-touch',
-            catLabel: 'Sa bàn IoT & Cảm ứng',
-            title: 'Tương Tác Không Chạm 3D Pointcloud (Touchless)',
+            catLabel: 'Tương tác showroom',
+            title: 'Trình diễn tương tác không chạm',
             dur: '0:48',
             file: 'showcase-10-tuong-tac-khong-cham',
-            desc: 'Nhận diện cử chỉ bàn tay trong không gian 3D bằng cảm biến chiều sâu, biến bất kỳ bề mặt hoặc màn hình lớn nào thành điểm chạm không cần tiếp xúc.',
-            tags: ['Depth Sensor', 'Touchless UI', 'Event Tech'],
+            desc: 'Điều khiển màn hình bằng cử chỉ tay cho khu vực đón khách và sự kiện mở bán.',
             demoSol: 'IoT Interactive (sa bàn)'
           },
           {
             id: 'ai-agent-unreal-engine',
             cat: 'ai-cms',
-            catLabel: 'AI · 360 CMS · Chuyên ngành',
-            title: 'Trợ Lý Ảo AI MetaHuman Tương Tác Trong Unreal Engine',
+            catLabel: 'AI & Nền tảng số',
+            title: 'Chuyên viên tư vấn ảo AI',
             dur: '0:50',
             file: 'showcase-11-ai-agent-unreal-engine',
-            desc: 'Nhân vật 3D MetaHuman tích hợp AI đối thoại trực tiếp bằng giọng nói và văn bản, ứng dụng làm lễ tân số và chuyên viên tư vấn dự án 24/7.',
-            tags: ['AI Agent', 'MetaHuman', 'Voice Interactive'],
+            desc: 'Nhân vật 3D đối thoại trực tiếp, hỗ trợ đón tiếp và giải đáp thông tin dự án.',
             demoSol: 'REXON Experience Gallery'
           },
           {
             id: 'human-anatomy-3d',
             cat: 'ai-cms',
-            catLabel: 'AI · 360 CMS · Chuyên ngành',
-            title: 'REXON Human Anatomy 3D — Mô Phỏng Giải Phẫu Y Khoa',
+            catLabel: 'AI & Nền tảng số',
+            title: 'Mô phỏng giải phẫu 3D tương tác',
             dur: '0:55',
             file: 'showcase-12-human-anatomy-3d',
-            desc: 'Ứng dụng mô phỏng giải phẫu cơ thể người 3D theo từng lớp (da, cơ, xương, nội tạng) với chú thích trực quan phục vụ đào tạo và trưng bày khoa học.',
-            tags: ['3D Simulation', 'EdTech / MedTech', 'Interactive'],
+            desc: 'Quan sát chi tiết từng lớp cơ thể người trực quan phục vụ đào tạo và trưng bày.',
             demoSol: 'Chưa rõ, cần tư vấn',
             extraLink: { href: '/anatomy.html', label: 'Mở trang Anatomy 3D' }
           }
@@ -4968,7 +4909,6 @@
             <button type="button" class="sc-card" data-vid="${v.id}" aria-label="Xem video: ${v.title}">
               <div class="sc-thumb">
                 <img src="${CDN}/${v.file}.jpg" alt="${v.title}" loading="lazy" decoding="async">
-                <span class="sc-cat-badge">${v.catLabel}</span>
                 <span class="sc-play" aria-hidden="true">
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
                 </span>
@@ -4976,8 +4916,6 @@
               </div>
               <div class="sc-body">
                 <h3 class="sc-title">${v.title}</h3>
-                <p class="sc-desc">${v.desc}</p>
-                <div class="sc-tags">${v.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
               </div>
             </button>
           `).join('');
