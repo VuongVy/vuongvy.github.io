@@ -4703,28 +4703,7 @@
         const CDN = 'https://cdn.rexon-tech.com/showcase';
         const VIDEOS = [
           {
-            id: 'sales-app-khu-do-thi',
-            cat: 'sales-app',
-            catLabel: 'Sa bàn số 3D',
-            title: 'Sa bàn số đại đô thị',
-            dur: '0:49',
-            file: 'showcase-01-sales-app-khu-do-thi',
-            desc: 'Toàn cảnh quy hoạch 3D, ánh sáng theo giờ và tham quan trực quan.',
-            demoSol: 'REXON Experience Gallery'
-          },
-          {
-            id: 'sales-app-biet-thu-bien',
-            cat: 'sales-app',
-            catLabel: 'Sa bàn số 3D',
-            title: 'Bộ lọc biệt thự & dạo bộ 3D',
-            dur: '0:29',
-            file: 'showcase-02-sales-app-biet-thu-bien',
-            desc: 'Lọc sản phẩm theo mẫu nhà, diện tích, số tầng và trải nghiệm không gian thật.',
-            demoSol: 'REXON Experience Gallery'
-          },
-          {
             id: 'sales-app-cao-tang-360',
-            cat: 'sales-app',
             catLabel: 'Sa bàn số 3D',
             title: 'Căn hộ cao tầng & nhà mẫu 360°',
             dur: '0:51',
@@ -4733,8 +4712,44 @@
             demoSol: 'REXON Experience Gallery'
           },
           {
+            id: 'cat-tang-chung-cu-3d',
+            catLabel: 'Sa bàn số 3D',
+            title: 'Cắt tầng chung cư & bộ lọc căn hộ',
+            dur: '0:51',
+            file: 'showcase-13-cat-tang-chung-cu-3d',
+            desc: 'Chọn từng tầng, lọc mã căn trực quan và dạo bộ không gian dự án.',
+            demoSol: 'REXON Experience Gallery'
+          },
+          {
+            id: 'sales-app-khu-do-thi',
+            catLabel: 'Sa bàn số 3D',
+            title: 'Sa bàn số đại đô thị',
+            dur: '0:49',
+            file: 'showcase-01-sales-app-khu-do-thi',
+            desc: 'Toàn cảnh quy hoạch 3D, ánh sáng theo giờ và tham quan trực quan.',
+            demoSol: 'REXON Experience Gallery'
+          },
+          {
+            id: 'nha-mau-villa-3-tang',
+            catLabel: 'Sa bàn số 3D',
+            title: 'Nhà mẫu biệt thự 3 tầng tương tác',
+            dur: '1:00',
+            file: 'showcase-14-nha-mau-villa-3-tang',
+            desc: 'Xoay mô hình 3D tách khối và bước vào tham quan chi tiết từng tầng.',
+            demoSol: 'REXON Experience Gallery'
+          },
+          {
+            id: 'sales-app-biet-thu-bien',
+            catLabel: 'Sa bàn số 3D',
+            title: 'Biệt thự & giỏ hàng đặt chỗ 3D',
+            dur: '0:43',
+            file: 'showcase-02-sales-app-biet-thu-bien',
+            ver: '2',
+            desc: 'Lọc trạng thái mở bán, xem suất đặt chỗ từng căn và dạo bộ cảnh quan.',
+            demoSol: 'REXON Experience Gallery'
+          },
+          {
             id: 'iot-sa-ban-digital-twin',
-            cat: 'iot-touch',
             catLabel: 'Tương tác showroom',
             title: 'Đồng bộ sa bàn thật & màn hình 3D',
             dur: '0:28',
@@ -4743,8 +4758,16 @@
             demoSol: 'IoT Interactive (sa bàn)'
           },
           {
+            id: 'doi-vat-lieu-noi-that',
+            catLabel: 'Sa bàn số 3D',
+            title: 'Tùy biến vật liệu nội thất trực tiếp',
+            dur: '0:33',
+            file: 'showcase-15-doi-vat-lieu-noi-that',
+            desc: 'Thay đổi màu sắc, chất liệu nội thất ngay trên không gian căn hộ mẫu.',
+            demoSol: 'REXON Experience Gallery'
+          },
+          {
             id: 'cms-360-khoanh-vung',
-            cat: 'ai-cms',
             catLabel: 'AI & Nền tảng số',
             title: 'Quản trị mặt bằng & phân khu 360°',
             dur: '0:36',
@@ -4753,38 +4776,7 @@
             demoSol: 'Web 360'
           },
           {
-            id: 'dong-bo-gio-hang-sheets',
-            cat: 'sales-app',
-            catLabel: 'Sa bàn số 3D',
-            title: 'Cập nhật giỏ hàng thời gian thực',
-            dur: '0:54',
-            file: 'showcase-06-dong-bo-gio-hang-sheets',
-            desc: 'Thay đổi giá và trạng thái căn hộ đồng bộ ngay lên sa bàn số 3D.',
-            demoSol: 'REXON Experience Gallery'
-          },
-          {
-            id: 'tuong-tac-noi-that-ue5',
-            cat: 'sales-app',
-            catLabel: 'Sa bàn số 3D',
-            title: 'Tham quan nội thất tương tác',
-            dur: '0:55',
-            file: 'showcase-07-tuong-tac-noi-that-ue5',
-            desc: 'Tự do di chuyển và cảm nhận ánh sáng, vật liệu bên trong căn hộ mẫu.',
-            demoSol: 'REXON Experience Gallery'
-          },
-          {
-            id: 'mach-iot-sa-ban-esp',
-            cat: 'iot-touch',
-            catLabel: 'Tương tác showroom',
-            title: 'Điều khiển ánh sáng sa bàn vật lý',
-            dur: '0:34',
-            file: 'showcase-08-mach-iot-sa-ban-esp',
-            desc: 'Bật tắt đèn từng tầng, từng căn trực tiếp từ thiết bị tư vấn bán hàng.',
-            demoSol: 'IoT Interactive (sa bàn)'
-          },
-          {
             id: 'ban-cam-ung-touch-object',
-            cat: 'iot-touch',
             catLabel: 'Tương tác showroom',
             title: 'Bàn cảm ứng nhận diện mô hình',
             dur: '0:33',
@@ -4793,35 +4785,31 @@
             demoSol: 'IoT Interactive (sa bàn)'
           },
           {
-            id: 'tuong-tac-khong-cham',
-            cat: 'iot-touch',
-            catLabel: 'Tương tác showroom',
-            title: 'Trình diễn tương tác không chạm',
-            dur: '0:48',
-            file: 'showcase-10-tuong-tac-khong-cham',
-            desc: 'Điều khiển màn hình bằng cử chỉ tay cho khu vực đón khách và sự kiện mở bán.',
-            demoSol: 'IoT Interactive (sa bàn)'
-          },
-          {
-            id: 'ai-agent-unreal-engine',
-            cat: 'ai-cms',
-            catLabel: 'AI & Nền tảng số',
-            title: 'Chuyên viên tư vấn ảo AI',
-            dur: '0:50',
-            file: 'showcase-11-ai-agent-unreal-engine',
-            desc: 'Nhân vật 3D đối thoại trực tiếp, hỗ trợ đón tiếp và giải đáp thông tin dự án.',
+            id: 'tuong-tac-noi-that-ue5',
+            catLabel: 'Sa bàn số 3D',
+            title: 'Tham quan nội thất căn hộ mẫu',
+            dur: '0:55',
+            file: 'showcase-07-tuong-tac-noi-that-ue5',
+            desc: 'Tự do di chuyển và cảm nhận ánh sáng, vật liệu bên trong căn hộ mẫu.',
             demoSol: 'REXON Experience Gallery'
           },
           {
-            id: 'human-anatomy-3d',
-            cat: 'ai-cms',
-            catLabel: 'AI & Nền tảng số',
-            title: 'Mô phỏng giải phẫu 3D tương tác',
-            dur: '0:55',
-            file: 'showcase-12-human-anatomy-3d',
-            desc: 'Quan sát chi tiết từng lớp cơ thể người trực quan phục vụ đào tạo và trưng bày.',
-            demoSol: 'Chưa rõ, cần tư vấn',
-            extraLink: { href: '/anatomy.html', label: 'Mở trang Anatomy 3D' }
+            id: 'mach-iot-sa-ban-esp',
+            catLabel: 'Tương tác showroom',
+            title: 'Điều khiển ánh sáng sa bàn vật lý',
+            dur: '0:34',
+            file: 'showcase-08-mach-iot-sa-ban-esp',
+            desc: 'Bật tắt đèn từng tầng, từng căn trực tiếp từ thiết bị tư vấn bán hàng.',
+            demoSol: 'IoT Interactive (sa bàn)'
+          },
+          {
+            id: 'dong-bo-gio-hang-sheets',
+            catLabel: 'Sa bàn số 3D',
+            title: 'Cập nhật giỏ hàng thời gian thực',
+            dur: '0:54',
+            file: 'showcase-06-dong-bo-gio-hang-sheets',
+            desc: 'Thay đổi giá và trạng thái căn hộ đồng bộ ngay lên sa bàn số 3D.',
+            demoSol: 'REXON Experience Gallery'
           }
         ];
 
@@ -4845,7 +4833,7 @@
           gridEl.innerHTML = VIDEOS.map(v => `
             <button type="button" class="sc-card" data-vid="${v.id}" aria-label="Xem video: ${v.title}">
               <div class="sc-thumb">
-                <img src="${CDN}/${v.file}.jpg" alt="${v.title}" loading="lazy" decoding="async">
+                <img src="${CDN}/${v.file}.jpg${v.ver ? '?v=' + v.ver : ''}" alt="${v.title}" loading="lazy" decoding="async">
                 <span class="sc-play" aria-hidden="true">
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
                 </span>
@@ -4874,8 +4862,8 @@
           } else if (extraLink) {
             extraLink.hidden = true;
           }
-          player.poster = `${CDN}/${v.file}.jpg`;
-          player.src = `${CDN}/${v.file}.mp4`;
+          player.poster = `${CDN}/${v.file}.jpg${v.ver ? '?v=' + v.ver : ''}`;
+          player.src = `${CDN}/${v.file}.mp4${v.ver ? '?v=' + v.ver : ''}`;
           modal.hidden = false;
           document.body.style.overflow = 'hidden';
           const p = player.play();
