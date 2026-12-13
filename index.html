@@ -2647,48 +2647,6 @@
     }
 
     /* ===================== VIDEO SHOWCASE ===================== */
-    .sc-filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 32px
-    }
-
-    .sc-filter {
-      appearance: none;
-      background: rgba(255, 255, 255, .04);
-      border: 1px solid rgba(141, 180, 255, .18);
-      color: var(--soft);
-      font: 600 14px/1 inherit;
-      padding: 11px 18px;
-      border-radius: 999px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: background .2s, border-color .2s, color .2s, transform .15s
-    }
-
-    .sc-filter:hover {
-      border-color: rgba(77, 141, 255, .5);
-      color: var(--fg)
-    }
-
-    .sc-filter[aria-pressed="true"] {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-      box-shadow: 0 8px 24px rgba(77, 141, 255, .28)
-    }
-
-    .sc-filter .sc-cnt {
-      font-size: 12px;
-      opacity: .78;
-      background: rgba(0, 0, 0, .2);
-      padding: 2px 7px;
-      border-radius: 999px
-    }
-
     .sc-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -3938,7 +3896,6 @@
       </section>
 
       <section class="wrap" style="padding-bottom:clamp(56px,8vw,96px)">
-        <div class="sc-filters" id="sc-filters" role="group" aria-label="Lọc danh mục video demo"></div>
         <div class="sc-grid" id="sc-grid"></div>
       </section>
 
@@ -4744,12 +4701,6 @@
       // ===================== VIDEO SHOWCASE GALLERY =====================
       (function initShowcase() {
         const CDN = 'https://cdn.rexon-tech.com/showcase';
-        const CATS = [
-          { id: 'all', label: 'Tất cả' },
-          { id: 'sales-app', label: 'Sa bàn số 3D' },
-          { id: 'iot-touch', label: 'Tương tác showroom' },
-          { id: 'ai-cms', label: 'AI & Nền tảng số' }
-        ];
         const VIDEOS = [
           {
             id: 'sales-app-khu-do-thi',
@@ -4874,7 +4825,6 @@
           }
         ];
 
-        const filtersEl = document.getElementById('sc-filters');
         const gridEl = document.getElementById('sc-grid');
         const modal = document.getElementById('sc-modal');
         const player = document.getElementById('sc-player');
@@ -4887,25 +4837,12 @@
         const btnClose = document.getElementById('sc-close');
         const btnReq = document.getElementById('sc-req-demo');
         const extraLink = document.getElementById('sc-extra-link');
-        if (!filtersEl || !gridEl || !modal || !player) return;
+        if (!gridEl || !modal || !player) return;
 
-        let activeCat = 'all';
         let currentIdx = -1;
 
-        function filteredList() {
-          return activeCat === 'all' ? VIDEOS : VIDEOS.filter(v => v.cat === activeCat);
-        }
-
-        function renderFilters() {
-          filtersEl.innerHTML = CATS.map(c => {
-            const cnt = c.id === 'all' ? VIDEOS.length : VIDEOS.filter(v => v.cat === c.id).length;
-            return `<button type="button" class="sc-filter" data-cat="${c.id}" aria-pressed="${activeCat === c.id}">${c.label}<span class="sc-cnt">${cnt}</span></button>`;
-          }).join('');
-        }
-
         function renderGrid() {
-          const list = filteredList();
-          gridEl.innerHTML = list.map(v => `
+          gridEl.innerHTML = VIDEOS.map(v => `
             <button type="button" class="sc-card" data-vid="${v.id}" aria-label="Xem video: ${v.title}">
               <div class="sc-thumb">
                 <img src="${CDN}/${v.file}.jpg" alt="${v.title}" loading="lazy" decoding="async">
@@ -4960,14 +4897,6 @@
           }
         }
 
-        filtersEl.addEventListener('click', e => {
-          const b = e.target.closest('.sc-filter');
-          if (!b) return;
-          activeCat = b.dataset.cat;
-          renderFilters();
-          renderGrid();
-        });
-
         gridEl.addEventListener('click', e => {
           const card = e.target.closest('.sc-card');
           if (card) openVideo(card.dataset.vid);
@@ -5017,7 +4946,6 @@
         });
 
         window.__openShowcaseById = openVideo;
-        renderFilters();
         renderGrid();
       })();
 
